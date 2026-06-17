@@ -1,0 +1,16 @@
+branch_id,branch_name,region
+B001,Silom,Central
+B002,Asok,Central
+B003,Rattanathibet,Central
+B004,Chiang Mai,North
+B005,Lampang,North
+B006,Chiang Rai,North
+B007,Khon Kaen,Northeast
+B008,Udon Thani,Northeast
+B009,Korat,Northeast
+B010,Hat Yai,South
+B011,Phuket,South
+B012,Surat Thani,South
+B013,Pattaya,East
+B014,Rayong,East
+B015,Phrae,North

@@ -1,0 +1,801 @@
+customer_id,segment,kyc_status,rm_id,join_date,province,age_group
+C0001,Affluent,verified,RM08,2019-10-30,Chiang Mai,26-35
+C0002,Mass,verified,RM07,2020-12-21,Chiang Mai,56+
+C0003,Mass,verified,RM09,2022-06-29,Khon Kaen,18-25
+C0004,Mass,verified,RM07,2015-06-23,Songkhla,18-25
+C0005,Affluent,verified,RM08,2015-11-15,Khon Kaen,56+
+C0006,Mass,verified,RM07,2021-06-06,Songkhla,46-55
+C0007,Mass,verified,RM05,2016-04-16,Songkhla,18-25
+C0008,Affluent,verified,RM06,2016-12-04,Chonburi,46-55
+C0009,Mass,pending,RM06,2015-12-27,Songkhla,18-25
+C0010,HNW,expired,RM04,2019-11-20,Chonburi,46-55
+C0011,Mass,pending,RM09,2015-11-19,Songkhla,36-45
+C0012,Affluent,verified,RM06,2017-06-26,Khon Kaen,26-35
+C0013,HNW,verified,RM02,2020-09-21,Bangkok,56+
+C0014,Mass,pending,RM09,2017-03-05,Khon Kaen,36-45
+C0015,Mass,verified,RM03,2017-08-25,Bangkok,26-35
+C0016,HNW,verified,RM05,2017-03-19,Chiang Mai,56+
+C0017,Mass,verified,RM03,2022-05-08,Bangkok,26-35
+C0018,Mass,pending,RM08,2020-03-15,Chonburi,56+
+C0019,Mass,verified,RM08,2022-08-21,Chonburi,56+
+C0020,Mass,verified,RM06,2022-01-13,Khon Kaen,26-35
+C0021,Mass,pending,RM08,2015-10-07,Songkhla,46-55
+C0022,Mass,verified,RM05,2018-01-30,Chonburi,18-25
+C0023,Affluent,verified,RM06,2020-09-09,Bangkok,36-45
+C0024,Mass,verified,RM08,2020-01-26,Bangkok,18-25
+C0025,Mass,verified,RM06,2018-03-21,Bangkok,18-25
+C0026,Mass,pending,RM10,2021-08-30,Chonburi,46-55
+C0027,Mass,verified,RM08,2021-07-05,Chonburi,18-25
+C0028,Mass,verified,RM08,2021-05-30,Chiang Mai,36-45
+C0029,Mass,verified,RM10,2020-05-02,Chonburi,26-35
+C0030,Mass,verified,RM01,2020-01-20,Bangkok,36-45
+C0031,Mass,verified,RM02,2020-08-28,Chiang Mai,18-25
+C0032,Affluent,verified,RM04,2022-12-08,Songkhla,46-55
+C0033,Affluent,verified,RM09,2020-11-11,Chonburi,26-35
+C0034,Mass,verified,RM06,2019-03-08,Khon Kaen,46-55
+C0035,Mass,verified,RM07,2018-10-17,Chonburi,18-25
+C0036,Affluent,verified,RM06,2015-09-27,Khon Kaen,18-25
+C0037,Mass,verified,RM09,2022-08-10,Songkhla,36-45
+C0038,Mass,verified,RM05,2023-02-12,Chonburi,26-35
+C0039,Affluent,verified,RM06,2015-11-30,Chonburi,26-35
+C0040,Affluent,verified,RM06,2018-06-24,Songkhla,26-35
+C0041,Mass,verified,RM10,2022-12-13,Bangkok,36-45
+C0042,Mass,verified,RM09,2019-03-23,Khon Kaen,26-35
+C0043,Mass,verified,RM09,2016-01-18,Songkhla,56+
+C0044,Affluent,expired,RM06,2015-03-16,Khon Kaen,36-45
+C0045,Mass,pending,RM03,2017-05-27,Khon Kaen,46-55
+C0046,Mass,verified,RM04,2017-07-16,Chiang Mai,26-35
+C0047,Mass,verified,RM02,2018-04-26,Bangkok,56+
+C0048,Mass,verified,RM09,2020-11-26,Bangkok,36-45
+C0049,Mass,verified,RM10,2016-06-20,Chonburi,46-55
+C0050,Mass,verified,RM03,2016-10-26,Chiang Mai,56+
+C0051,Mass,verified,RM03,2023-02-01,Songkhla,18-25
+C0052,Mass,expired,RM07,2019-02-01,Chiang Mai,46-55
+C0053,Affluent,verified,RM10,2018-03-13,Songkhla,26-35
+C0054,Mass,verified,RM09,2017-09-06,Khon Kaen,46-55
+C0055,Affluent,verified,RM04,2019-02-15,Chonburi,46-55
+C0056,Mass,verified,RM08,2018-02-28,Songkhla,56+
+C0057,Affluent,verified,RM09,2019-09-11,Chiang Mai,26-35
+C0058,HNW,verified,RM10,2016-07-20,Khon Kaen,18-25
+C0059,Mass,verified,RM08,2019-03-01,Chonburi,18-25
+C0060,Mass,verified,RM09,2016-05-25,Khon Kaen,18-25
+C0061,Mass,verified,RM03,2018-01-22,Songkhla,56+
+C0062,Mass,verified,RM03,2019-11-27,Bangkok,26-35
+C0063,Affluent,verified,RM08,2018-12-02,Bangkok,46-55
+C0064,Mass,verified,RM01,2019-06-12,Chonburi,36-45
+C0065,Mass,verified,RM04,2019-05-01,Bangkok,36-45
+C0066,Mass,verified,RM04,2015-04-26,Khon Kaen,18-25
+C0067,Mass,verified,RM06,2016-08-21,Chiang Mai,18-25
+C0068,Mass,verified,RM05,2020-04-19,Chiang Mai,46-55
+C0069,Mass,verified,RM08,2021-11-25,Bangkok,18-25
+C0070,Mass,verified,RM01,2017-11-14,Chiang Mai,26-35
+C0071,Mass,verified,RM09,2023-02-26,Chonburi,56+
+C0072,Mass,verified,RM07,2016-03-31,Khon Kaen,26-35
+C0073,Affluent,verified,RM05,2016-05-14,Bangkok,26-35
+C0074,Mass,verified,RM07,2022-03-02,Chonburi,46-55
+C0075,Affluent,verified,RM02,2016-03-30,Songkhla,56+
+C0076,Mass,verified,RM09,2015-03-09,Chonburi,56+
+C0077,HNW,verified,RM04,2023-01-22,Chiang Mai,36-45
+C0078,Mass,verified,RM07,2015-01-07,Chonburi,36-45
+C0079,Mass,verified,RM04,2021-05-26,Songkhla,26-35
+C0080,Mass,verified,RM02,2020-11-14,Khon Kaen,18-25
+C0081,Mass,verified,RM09,2021-02-06,Chonburi,56+
+C0082,Mass,verified,RM09,2015-03-25,Songkhla,46-55
+C0083,Mass,verified,RM01,2022-02-16,Songkhla,36-45
+C0084,Mass,verified,RM05,2015-03-08,Khon Kaen,18-25
+C0085,Mass,verified,RM06,2017-09-14,Bangkok,56+
+C0086,Affluent,verified,RM06,2016-06-30,Bangkok,36-45
+C0087,Mass,verified,RM09,2018-10-18,Chiang Mai,46-55
+C0088,HNW,verified,RM08,2022-01-31,Chiang Mai,26-35
+C0089,Mass,verified,RM02,2023-01-11,Songkhla,18-25
+C0090,Mass,verified,RM05,2017-04-05,Bangkok,26-35
+C0091,Affluent,verified,RM01,2018-07-16,Khon Kaen,56+
+C0092,Mass,verified,RM07,2021-02-02,Songkhla,36-45
+C0093,Mass,verified,RM01,2022-04-03,Chiang Mai,36-45
+C0094,Affluent,verified,RM06,2015-07-15,Khon Kaen,36-45
+C0095,Affluent,verified,RM02,2019-02-16,Songkhla,46-55
+C0096,Mass,expired,RM08,2019-05-03,Khon Kaen,26-35
+C0097,Mass,verified,RM08,2022-10-05,Songkhla,36-45
+C0098,Mass,pending,RM09,2017-12-28,Bangkok,46-55
+C0099,Mass,verified,RM02,2019-10-30,Chonburi,26-35
+C0100,Affluent,verified,RM09,2018-04-18,Khon Kaen,18-25
+C0101,Affluent,verified,RM02,2018-09-05,Khon Kaen,36-45
+C0102,Mass,verified,RM08,2021-10-04,Songkhla,26-35
+C0103,Mass,verified,RM08,2018-12-10,Songkhla,18-25
+C0104,Mass,verified,RM06,2021-11-23,Songkhla,36-45
+C0105,Mass,verified,RM01,2015-11-04,Songkhla,36-45
+C0106,Mass,verified,RM09,2022-08-14,Chiang Mai,18-25
+C0107,Mass,verified,RM03,2021-10-24,Songkhla,18-25
+C0108,Mass,verified,RM03,2015-10-03,Chiang Mai,36-45
+C0109,Mass,verified,RM06,2019-04-18,Chonburi,18-25
+C0110,Mass,verified,RM10,2016-09-20,Songkhla,36-45
+C0111,Affluent,verified,RM06,2019-12-24,Bangkok,56+
+C0112,Mass,verified,RM03,2020-12-08,Khon Kaen,46-55
+C0113,Mass,verified,RM06,2022-04-14,Khon Kaen,26-35
+C0114,Affluent,verified,RM02,2015-04-17,Chiang Mai,46-55
+C0115,Affluent,verified,RM09,2019-05-05,Chonburi,18-25
+C0116,Mass,pending,RM05,2017-12-02,Songkhla,26-35
+C0117,Affluent,verified,RM10,2018-03-15,Songkhla,26-35
+C0118,Mass,verified,RM02,2016-07-09,Bangkok,46-55
+C0119,Mass,verified,RM03,2022-12-31,Songkhla,18-25
+C0120,Mass,verified,RM06,2022-06-28,Khon Kaen,18-25
+C0121,HNW,verified,RM09,2021-01-29,Khon Kaen,36-45
+C0122,Mass,verified,RM03,2022-12-25,Chiang Mai,36-45
+C0123,Mass,verified,RM09,2017-07-07,Bangkok,26-35
+C0124,Mass,verified,RM03,2017-08-27,Songkhla,18-25
+C0125,Mass,verified,RM06,2021-03-19,Chonburi,36-45
+C0126,Mass,verified,RM08,2021-03-09,Chiang Mai,56+
+C0127,Mass,verified,RM02,2015-09-27,Khon Kaen,46-55
+C0128,Mass,pending,RM08,2020-11-23,Songkhla,46-55
+C0129,Affluent,verified,RM10,2015-10-30,Chiang Mai,36-45
+C0130,Affluent,verified,RM02,2020-01-18,Songkhla,56+
+C0131,Mass,verified,RM06,2016-06-09,Chonburi,56+
+C0132,Mass,verified,RM03,2016-06-12,Songkhla,56+
+C0133,Mass,pending,RM01,2016-05-23,Chonburi,26-35
+C0134,Mass,verified,RM05,2016-11-05,Chiang Mai,36-45
+C0135,Mass,verified,RM04,2018-11-18,Chonburi,36-45
+C0136,Affluent,verified,RM02,2017-10-23,Chiang Mai,56+
+C0137,Mass,verified,RM05,2016-05-27,Khon Kaen,56+
+C0138,Mass,verified,RM09,2016-01-18,Chonburi,26-35
+C0139,Mass,verified,RM10,2021-07-06,Chiang Mai,26-35
+C0140,Affluent,pending,RM10,2023-01-30,Chonburi,36-45
+C0141,Mass,verified,RM10,2015-06-18,Bangkok,18-25
+C0142,Affluent,verified,RM01,2022-03-12,Chonburi,36-45
+C0143,Mass,verified,RM04,2021-06-01,Songkhla,56+
+C0144,Mass,verified,RM01,2020-08-01,Chonburi,36-45
+C0145,Mass,verified,RM05,2020-06-01,Chiang Mai,46-55
+C0146,Mass,verified,RM05,2020-02-01,Bangkok,18-25
+C0147,Mass,verified,RM03,2019-12-06,Songkhla,46-55
+C0148,Mass,verified,RM08,2017-04-15,Khon Kaen,56+
+C0149,Mass,pending,RM03,2018-07-04,Khon Kaen,36-45
+C0150,Affluent,verified,RM07,2016-06-19,Khon Kaen,56+
+C0151,Mass,verified,RM09,2016-03-10,Khon Kaen,26-35
+C0152,Mass,verified,RM08,2016-05-16,Khon Kaen,46-55
+C0153,Mass,verified,RM04,2016-07-31,Bangkok,18-25
+C0154,Mass,verified,RM05,2019-04-23,Chonburi,46-55
+C0155,Mass,verified,RM04,2016-10-16,Khon Kaen,56+
+C0156,Mass,verified,RM06,2017-02-16,Chiang Mai,46-55
+C0157,Mass,verified,RM09,2020-03-27,Songkhla,36-45
+C0158,Mass,verified,RM08,2015-04-05,Bangkok,46-55
+C0159,Mass,verified,RM09,2020-02-16,Chiang Mai,26-35
+C0160,Mass,verified,RM10,2018-12-16,Bangkok,18-25
+C0161,Mass,verified,RM05,2020-07-20,Chonburi,46-55
+C0162,Affluent,verified,RM05,2021-01-07,Bangkok,18-25
+C0163,Mass,verified,RM07,2016-07-02,Khon Kaen,36-45
+C0164,Mass,verified,RM07,2019-02-07,Bangkok,46-55
+C0165,Mass,verified,RM01,2021-05-24,Chonburi,26-35
+C0166,Mass,verified,RM06,2021-03-16,Khon Kaen,18-25
+C0167,Affluent,verified,RM07,2020-08-27,Songkhla,56+
+C0168,Mass,verified,RM05,2021-12-27,Chonburi,18-25
+C0169,Mass,verified,RM03,2016-02-01,Songkhla,36-45
+C0170,Mass,pending,RM06,2021-04-03,Khon Kaen,26-35
+C0171,Mass,verified,RM04,2021-10-03,Chonburi,46-55
+C0172,Mass,verified,RM09,2015-06-14,Bangkok,18-25
+C0173,Mass,pending,RM03,2023-01-01,Khon Kaen,46-55
+C0174,Mass,verified,RM09,2020-02-15,Chiang Mai,56+
+C0175,Mass,verified,RM09,2016-07-26,Khon Kaen,56+
+C0176,Mass,verified,RM06,2016-10-27,Songkhla,56+
+C0177,Affluent,verified,RM05,2021-08-28,Khon Kaen,56+
+C0178,Mass,verified,RM09,2020-12-20,Songkhla,56+
+C0179,Mass,verified,RM05,2020-04-29,Bangkok,36-45
+C0180,Affluent,verified,RM06,2022-07-22,Bangkok,46-55
+C0181,Affluent,verified,RM10,2018-06-14,Bangkok,56+
+C0182,Affluent,verified,RM08,2017-12-23,Chonburi,56+
+C0183,Affluent,verified,RM04,2023-02-02,Bangkok,56+
+C0184,Mass,verified,RM08,2016-11-29,Chonburi,56+
+C0185,Affluent,verified,RM07,2016-08-28,Chiang Mai,18-25
+C0186,Mass,verified,RM10,2022-11-09,Bangkok,26-35
+C0187,Mass,verified,RM01,2019-12-12,Khon Kaen,46-55
+C0188,Mass,verified,RM03,2019-08-19,Chiang Mai,46-55
+C0189,Affluent,verified,RM09,2021-11-09,Songkhla,18-25
+C0190,Affluent,verified,RM03,2020-10-25,Chiang Mai,56+
+C0191,Mass,verified,RM06,2022-06-05,Songkhla,56+
+C0192,Mass,verified,RM07,2018-07-09,Chiang Mai,46-55
+C0193,Mass,verified,RM09,2018-11-03,Chonburi,36-45
+C0194,Mass,verified,RM05,2021-11-03,Songkhla,26-35
+C0195,Mass,verified,RM04,2018-02-16,Chonburi,36-45
+C0196,Mass,verified,RM04,2018-05-04,Khon Kaen,26-35
+C0197,Mass,verified,RM08,2018-07-22,Songkhla,36-45
+C0198,Mass,verified,RM09,2023-02-03,Khon Kaen,36-45
+C0199,Mass,verified,RM02,2021-06-06,Chonburi,46-55
+C0200,Mass,verified,RM07,2018-11-14,Chiang Mai,36-45
+C0201,Mass,verified,RM01,2018-03-24,Bangkok,36-45
+C0202,Mass,verified,RM08,2022-05-10,Khon Kaen,46-55
+C0203,Mass,verified,RM04,2017-04-07,Chonburi,36-45
+C0204,Mass,verified,RM09,2022-10-22,Khon Kaen,26-35
+C0205,HNW,verified,RM02,2021-11-26,Chonburi,26-35
+C0206,Mass,verified,RM04,2015-07-27,Chonburi,26-35
+C0207,Affluent,verified,RM04,2015-08-04,Bangkok,46-55
+C0208,Mass,verified,RM06,2023-01-17,Songkhla,18-25
+C0209,Mass,verified,RM03,2015-01-22,Chonburi,26-35
+C0210,Affluent,verified,RM07,2022-04-28,Songkhla,46-55
+C0211,Mass,expired,RM04,2018-03-22,Khon Kaen,36-45
+C0212,HNW,verified,RM01,2016-01-02,Chonburi,26-35
+C0213,Affluent,verified,RM09,2023-02-09,Bangkok,26-35
+C0214,Mass,verified,RM07,2016-12-21,Bangkok,46-55
+C0215,Mass,pending,RM08,2017-02-02,Khon Kaen,18-25
+C0216,Mass,verified,RM01,2018-05-07,Chonburi,56+
+C0217,HNW,verified,RM02,2018-10-04,Khon Kaen,46-55
+C0218,Mass,verified,RM09,2020-11-17,Songkhla,26-35
+C0219,Mass,verified,RM09,2020-04-01,Khon Kaen,26-35
+C0220,Affluent,verified,RM02,2018-09-16,Chiang Mai,46-55
+C0221,Affluent,verified,RM05,2023-01-22,Chiang Mai,18-25
+C0222,Mass,verified,RM06,2018-04-23,Chonburi,26-35
+C0223,Mass,verified,RM03,2021-11-07,Songkhla,46-55
+C0224,Affluent,verified,RM09,2018-09-05,Bangkok,46-55
+C0225,Mass,verified,RM02,2017-01-26,Chiang Mai,46-55
+C0226,HNW,verified,RM06,2017-10-13,Bangkok,36-45
+C0227,Mass,verified,RM07,2017-08-22,Songkhla,36-45
+C0228,Mass,verified,RM06,2018-05-21,Chonburi,56+
+C0229,Mass,pending,RM01,2017-12-07,Khon Kaen,26-35
+C0230,HNW,verified,RM01,2022-06-28,Bangkok,46-55
+C0231,Mass,verified,RM05,2016-10-16,Songkhla,56+
+C0232,Mass,verified,RM05,2022-09-28,Bangkok,36-45
+C0233,Mass,verified,RM06,2021-11-22,Chiang Mai,26-35
+C0234,Affluent,verified,RM03,2020-05-12,Chiang Mai,46-55
+C0235,Mass,verified,RM10,2019-03-11,Songkhla,56+
+C0236,Mass,expired,RM08,2021-01-10,Chiang Mai,26-35
+C0237,Mass,verified,RM10,2015-12-02,Chonburi,46-55
+C0238,HNW,verified,RM09,2022-11-22,Khon Kaen,18-25
+C0239,Mass,verified,RM10,2016-04-04,Bangkok,56+
+C0240,Mass,verified,RM09,2017-04-08,Chonburi,56+
+C0241,Mass,verified,RM03,2016-11-04,Khon Kaen,56+
+C0242,Mass,expired,RM08,2016-04-21,Chiang Mai,56+
+C0243,Mass,verified,RM08,2016-01-08,Chonburi,46-55
+C0244,Mass,verified,RM01,2020-02-01,Chiang Mai,56+
+C0245,Mass,pending,RM07,2020-02-15,Chonburi,18-25
+C0246,Mass,verified,RM09,2020-03-08,Khon Kaen,18-25
+C0247,Mass,verified,RM07,2017-11-08,Bangkok,26-35
+C0248,Mass,verified,RM10,2015-10-27,Bangkok,46-55
+C0249,Affluent,verified,RM06,2022-11-08,Bangkok,56+
+C0250,Mass,verified,RM01,2015-10-10,Songkhla,18-25
+C0251,Mass,verified,RM05,2019-08-02,Chiang Mai,26-35
+C0252,Affluent,verified,RM07,2019-03-14,Songkhla,46-55
+C0253,Affluent,verified,RM07,2019-03-19,Bangkok,56+
+C0254,HNW,pending,RM03,2022-04-30,Khon Kaen,18-25
+C0255,Mass,verified,RM03,2021-01-09,Songkhla,56+
+C0256,Mass,verified,RM03,2023-03-01,Chiang Mai,18-25
+C0257,Mass,expired,RM01,2018-05-07,Songkhla,56+
+C0258,Mass,verified,RM07,2020-12-18,Songkhla,26-35
+C0259,Mass,verified,RM04,2020-03-01,Khon Kaen,26-35
+C0260,Mass,verified,RM05,2017-02-11,Bangkok,18-25
+C0261,Mass,verified,RM07,2021-11-23,Bangkok,26-35
+C0262,Mass,verified,RM04,2015-10-03,Bangkok,56+
+C0263,Mass,verified,RM01,2020-01-03,Chonburi,18-25
+C0264,Mass,verified,RM04,2015-07-01,Songkhla,46-55
+C0265,Mass,verified,RM04,2021-01-19,Chiang Mai,18-25
+C0266,Mass,verified,RM03,2020-08-25,Khon Kaen,26-35
+C0267,Mass,expired,RM10,2018-07-30,Chonburi,56+
+C0268,Mass,verified,RM06,2017-08-28,Khon Kaen,26-35
+C0269,Mass,verified,RM09,2017-06-24,Songkhla,36-45
+C0270,Affluent,verified,RM05,2015-09-07,Chonburi,56+
+C0271,Mass,verified,RM03,2022-01-08,Songkhla,56+
+C0272,Mass,verified,RM08,2015-07-12,Khon Kaen,46-55
+C0273,Mass,pending,RM09,2018-07-29,Songkhla,46-55
+C0274,Affluent,verified,RM03,2018-05-13,Songkhla,26-35
+C0275,Mass,pending,RM09,2020-04-23,Chiang Mai,26-35
+C0276,Mass,verified,RM05,2022-12-08,Chiang Mai,46-55
+C0277,Mass,verified,RM01,2021-04-22,Songkhla,46-55
+C0278,Mass,pending,RM09,2020-12-10,Chiang Mai,46-55
+C0279,HNW,verified,RM04,2017-11-10,Chiang Mai,36-45
+C0280,Mass,verified,RM02,2020-01-17,Khon Kaen,18-25
+C0281,Mass,verified,RM09,2023-02-15,Chiang Mai,18-25
+C0282,Affluent,verified,RM05,2019-03-25,Chonburi,56+
+C0283,Affluent,verified,RM01,2015-10-26,Chiang Mai,56+
+C0284,Mass,verified,RM09,2017-06-07,Songkhla,26-35
+C0285,Mass,verified,RM06,2018-05-26,Bangkok,26-35
+C0286,Affluent,verified,RM04,2016-04-25,Songkhla,26-35
+C0287,Mass,verified,RM10,2022-11-22,Chiang Mai,46-55
+C0288,Mass,verified,RM04,2021-03-11,Khon Kaen,36-45
+C0289,Mass,expired,RM07,2020-03-24,Chonburi,36-45
+C0290,Mass,verified,RM05,2017-12-07,Khon Kaen,56+
+C0291,Mass,verified,RM08,2020-03-23,Bangkok,46-55
+C0292,Mass,verified,RM06,2017-04-12,Khon Kaen,36-45
+C0293,Mass,verified,RM07,2015-07-07,Chonburi,26-35
+C0294,Mass,pending,RM03,2015-03-08,Khon Kaen,56+
+C0295,Mass,verified,RM10,2021-06-30,Songkhla,36-45
+C0296,Mass,verified,RM03,2017-03-14,Khon Kaen,26-35
+C0297,Mass,verified,RM07,2021-05-22,Chiang Mai,46-55
+C0298,Mass,verified,RM09,2022-05-05,Khon Kaen,36-45
+C0299,Mass,verified,RM08,2023-02-11,Songkhla,46-55
+C0300,Affluent,pending,RM03,2018-12-13,Chiang Mai,26-35
+C0301,Mass,verified,RM09,2020-06-23,Chiang Mai,56+
+C0302,Mass,verified,RM01,2020-11-16,Bangkok,18-25
+C0303,Mass,pending,RM01,2015-01-27,Songkhla,26-35
+C0304,Mass,verified,RM04,2015-10-06,Chiang Mai,18-25
+C0305,Mass,verified,RM04,2020-09-02,Songkhla,36-45
+C0306,Mass,verified,RM01,2021-12-05,Chonburi,46-55
+C0307,Affluent,verified,RM08,2015-03-06,Bangkok,56+
+C0308,Mass,verified,RM09,2019-08-12,Bangkok,18-25
+C0309,HNW,verified,RM09,2023-02-06,Khon Kaen,56+
+C0310,Mass,verified,RM05,2015-03-12,Chonburi,46-55
+C0311,Mass,verified,RM03,2016-03-14,Bangkok,56+
+C0312,Mass,verified,RM03,2017-09-14,Chiang Mai,56+
+C0313,Affluent,verified,RM09,2017-10-30,Khon Kaen,36-45
+C0314,Mass,verified,RM07,2015-11-20,Khon Kaen,46-55
+C0315,Mass,verified,RM08,2021-05-03,Chiang Mai,26-35
+C0316,Affluent,verified,RM05,2022-09-02,Bangkok,18-25
+C0317,Mass,verified,RM02,2019-07-19,Songkhla,46-55
+C0318,Mass,verified,RM09,2020-05-03,Bangkok,18-25
+C0319,Mass,verified,RM03,2015-12-05,Songkhla,46-55
+C0320,Mass,expired,RM06,2021-05-06,Bangkok,56+
+C0321,Mass,verified,RM01,2017-07-30,Chiang Mai,56+
+C0322,HNW,verified,RM08,2018-01-15,Bangkok,18-25
+C0323,Affluent,verified,RM05,2021-02-02,Chonburi,18-25
+C0324,Mass,verified,RM03,2018-07-12,Bangkok,26-35
+C0325,Mass,verified,RM10,2016-08-13,Songkhla,18-25
+C0326,Mass,verified,RM05,2016-10-27,Chonburi,26-35
+C0327,Mass,verified,RM10,2019-05-13,Chonburi,36-45
+C0328,Mass,verified,RM07,2016-07-27,Bangkok,56+
+C0329,Affluent,pending,RM06,2015-08-08,Bangkok,46-55
+C0330,Mass,verified,RM04,2015-11-08,Khon Kaen,56+
+C0331,Mass,expired,RM10,2021-09-05,Songkhla,36-45
+C0332,Mass,verified,RM01,2022-02-10,Khon Kaen,46-55
+C0333,Mass,verified,RM08,2017-07-23,Khon Kaen,56+
+C0334,Affluent,verified,RM07,2019-11-04,Chiang Mai,56+
+C0335,Mass,verified,RM07,2015-12-18,Chonburi,36-45
+C0336,Affluent,verified,RM04,2022-12-30,Bangkok,18-25
+C0337,Mass,verified,RM05,2016-09-23,Songkhla,26-35
+C0338,Mass,expired,RM07,2018-07-21,Khon Kaen,18-25
+C0339,Mass,verified,RM02,2015-01-22,Khon Kaen,46-55
+C0340,Mass,verified,RM06,2018-01-09,Bangkok,26-35
+C0341,Mass,verified,RM02,2017-02-06,Songkhla,46-55
+C0342,Affluent,verified,RM09,2021-03-22,Chonburi,46-55
+C0343,Mass,verified,RM02,2015-04-18,Bangkok,36-45
+C0344,Mass,verified,RM09,2016-01-17,Chonburi,56+
+C0345,Affluent,verified,RM06,2019-04-27,Bangkok,36-45
+C0346,Mass,verified,RM07,2019-05-08,Bangkok,56+
+C0347,HNW,verified,RM04,2021-05-31,Chonburi,26-35
+C0348,Mass,verified,RM07,2016-11-25,Chiang Mai,36-45
+C0349,Mass,verified,RM05,2018-01-04,Songkhla,26-35
+C0350,Affluent,verified,RM02,2016-11-15,Songkhla,36-45
+C0351,Mass,verified,RM07,2018-05-12,Songkhla,18-25
+C0352,Mass,verified,RM06,2017-10-27,Chiang Mai,46-55
+C0353,Mass,verified,RM10,2021-11-30,Chiang Mai,46-55
+C0354,Mass,verified,RM02,2016-07-08,Khon Kaen,18-25
+C0355,Mass,verified,RM07,2018-09-22,Chonburi,46-55
+C0356,Mass,verified,RM06,2019-12-09,Khon Kaen,46-55
+C0357,Mass,verified,RM10,2016-07-11,Khon Kaen,36-45
+C0358,Mass,verified,RM10,2022-10-18,Chiang Mai,46-55
+C0359,Mass,verified,RM06,2016-12-28,Songkhla,36-45
+C0360,Mass,verified,RM05,2022-10-17,Songkhla,56+
+C0361,Mass,verified,RM04,2018-08-27,Songkhla,36-45
+C0362,Mass,verified,RM07,2019-02-04,Bangkok,56+
+C0363,Mass,verified,RM04,2021-08-22,Chonburi,26-35
+C0364,Affluent,verified,RM09,2015-04-21,Songkhla,26-35
+C0365,Mass,verified,RM08,2018-04-08,Bangkok,46-55
+C0366,Mass,verified,RM08,2016-07-24,Khon Kaen,26-35
+C0367,Mass,verified,RM05,2022-05-21,Chiang Mai,46-55
+C0368,HNW,verified,RM07,2015-10-30,Songkhla,56+
+C0369,Mass,verified,RM08,2021-07-12,Songkhla,56+
+C0370,Mass,verified,RM09,2022-10-04,Songkhla,56+
+C0371,Mass,verified,RM01,2019-01-12,Chonburi,56+
+C0372,Mass,verified,RM02,2016-03-23,Chiang Mai,36-45
+C0373,HNW,verified,RM03,2022-04-04,Chonburi,18-25
+C0374,Mass,verified,RM10,2022-03-27,Songkhla,36-45
+C0375,Affluent,pending,RM07,2016-03-09,Bangkok,18-25
+C0376,Mass,verified,RM05,2017-06-28,Chonburi,56+
+C0377,Mass,pending,RM09,2021-07-05,Chonburi,26-35
+C0378,Mass,verified,RM08,2019-03-13,Songkhla,46-55
+C0379,Mass,verified,RM10,2022-09-29,Chonburi,26-35
+C0380,Mass,verified,RM06,2015-04-11,Songkhla,18-25
+C0381,Mass,verified,RM05,2019-08-31,Bangkok,18-25
+C0382,Mass,pending,RM03,2018-11-27,Khon Kaen,36-45
+C0383,Affluent,verified,RM08,2017-04-27,Chonburi,46-55
+C0384,Mass,verified,RM06,2020-05-04,Bangkok,46-55
+C0385,Mass,verified,RM08,2018-07-30,Bangkok,36-45
+C0386,Mass,verified,RM01,2022-12-21,Bangkok,18-25
+C0387,Mass,verified,RM06,2022-04-08,Bangkok,26-35
+C0388,Mass,expired,RM04,2020-10-14,Chiang Mai,56+
+C0389,Mass,verified,RM03,2018-09-17,Chonburi,46-55
+C0390,Affluent,verified,RM08,2017-08-07,Songkhla,26-35
+C0391,Mass,verified,RM03,2022-03-08,Songkhla,46-55
+C0392,Mass,verified,RM01,2021-11-20,Chiang Mai,46-55
+C0393,Mass,verified,RM10,2019-10-26,Songkhla,18-25
+C0394,Mass,verified,RM04,2017-04-22,Khon Kaen,18-25
+C0395,Mass,verified,RM10,2016-02-21,Chonburi,26-35
+C0396,Mass,verified,RM06,2018-08-28,Chiang Mai,46-55
+C0397,Mass,verified,RM02,2017-12-10,Songkhla,56+
+C0398,Affluent,verified,RM06,2021-09-11,Songkhla,56+
+C0399,Affluent,verified,RM07,2021-08-01,Bangkok,36-45
+C0400,Mass,verified,RM06,2020-02-19,Chonburi,26-35
+C0401,Mass,pending,RM05,2021-11-21,Chonburi,18-25
+C0402,Mass,verified,RM03,2018-07-06,Bangkok,26-35
+C0403,Affluent,verified,RM05,2016-04-24,Chiang Mai,36-45
+C0404,Affluent,verified,RM03,2020-09-23,Songkhla,46-55
+C0405,Mass,verified,RM10,2016-07-18,Chonburi,46-55
+C0406,Mass,pending,RM07,2017-01-30,Songkhla,56+
+C0407,Mass,verified,RM03,2021-03-22,Chiang Mai,46-55
+C0408,Mass,verified,RM05,2016-07-28,Chiang Mai,36-45
+C0409,Affluent,verified,RM08,2021-12-12,Bangkok,36-45
+C0410,Affluent,verified,RM01,2020-06-07,Chiang Mai,26-35
+C0411,HNW,verified,RM07,2021-04-19,Chonburi,46-55
+C0412,Mass,verified,RM07,2022-09-05,Songkhla,46-55
+C0413,Mass,verified,RM08,2020-06-24,Chiang Mai,18-25
+C0414,Mass,verified,RM10,2015-05-07,Chiang Mai,36-45
+C0415,Mass,verified,RM01,2018-01-30,Chiang Mai,56+
+C0416,Mass,verified,RM05,2016-11-19,Songkhla,56+
+C0417,Mass,verified,RM08,2021-03-01,Chonburi,18-25
+C0418,Mass,verified,RM10,2016-04-12,Khon Kaen,56+
+C0419,Mass,verified,RM06,2021-01-29,Bangkok,46-55
+C0420,Affluent,verified,RM09,2017-06-14,Songkhla,18-25
+C0421,Affluent,verified,RM04,2018-05-04,Bangkok,46-55
+C0422,Mass,verified,RM05,2018-11-28,Bangkok,46-55
+C0423,Mass,verified,RM02,2017-08-28,Chiang Mai,56+
+C0424,Mass,pending,RM06,2022-12-21,Chonburi,46-55
+C0425,Affluent,verified,RM03,2021-11-28,Chiang Mai,26-35
+C0426,Mass,verified,RM04,2015-09-01,Chonburi,36-45
+C0427,Mass,verified,RM09,2018-02-25,Chonburi,56+
+C0428,Mass,verified,RM03,2018-08-18,Khon Kaen,36-45
+C0429,Mass,verified,RM10,2017-12-31,Chonburi,18-25
+C0430,Affluent,verified,RM03,2019-08-13,Bangkok,36-45
+C0431,Mass,verified,RM03,2022-11-13,Chiang Mai,26-35
+C0432,Mass,verified,RM03,2022-12-23,Khon Kaen,26-35
+C0433,Mass,verified,RM07,2020-06-27,Chiang Mai,56+
+C0434,Mass,verified,RM05,2022-01-15,Songkhla,46-55
+C0435,Mass,verified,RM08,2015-11-06,Bangkok,46-55
+C0436,Mass,pending,RM09,2018-02-13,Khon Kaen,46-55
+C0437,Mass,verified,RM08,2018-09-02,Chonburi,18-25
+C0438,Affluent,verified,RM02,2023-03-13,Songkhla,36-45
+C0439,Affluent,verified,RM02,2020-12-29,Songkhla,26-35
+C0440,Mass,verified,RM07,2017-05-17,Songkhla,36-45
+C0441,Mass,pending,RM06,2018-03-07,Khon Kaen,56+
+C0442,Mass,verified,RM10,2016-06-18,Chonburi,46-55
+C0443,Mass,verified,RM06,2022-08-27,Bangkok,18-25
+C0444,Mass,verified,RM02,2022-01-08,Songkhla,18-25
+C0445,Mass,verified,RM02,2016-10-09,Songkhla,46-55
+C0446,Affluent,pending,RM01,2019-10-19,Chiang Mai,26-35
+C0447,Mass,verified,RM05,2016-10-13,Khon Kaen,18-25
+C0448,Mass,verified,RM06,2017-10-22,Bangkok,36-45
+C0449,Mass,verified,RM03,2015-08-01,Songkhla,36-45
+C0450,Affluent,verified,RM04,2019-10-25,Bangkok,18-25
+C0451,Mass,pending,RM01,2017-05-24,Songkhla,18-25
+C0452,Mass,verified,RM03,2021-08-28,Chiang Mai,56+
+C0453,Mass,verified,RM08,2015-02-08,Bangkok,36-45
+C0454,Mass,verified,RM02,2019-09-26,Chiang Mai,46-55
+C0455,Mass,verified,RM02,2017-07-26,Songkhla,18-25
+C0456,Mass,verified,RM02,2016-02-27,Khon Kaen,36-45
+C0457,Mass,verified,RM05,2016-07-15,Songkhla,26-35
+C0458,Mass,pending,RM03,2015-10-08,Chonburi,56+
+C0459,Mass,verified,RM01,2021-11-04,Chiang Mai,46-55
+C0460,Mass,verified,RM06,2023-02-07,Chiang Mai,26-35
+C0461,Mass,verified,RM07,2021-11-28,Songkhla,26-35
+C0462,Mass,verified,RM02,2016-02-16,Chiang Mai,18-25
+C0463,HNW,verified,RM10,2023-03-10,Songkhla,36-45
+C0464,Mass,verified,RM07,2018-07-12,Chiang Mai,26-35
+C0465,Mass,verified,RM05,2022-03-25,Bangkok,26-35
+C0466,Mass,verified,RM09,2021-09-27,Chonburi,56+
+C0467,Mass,verified,RM05,2022-09-29,Bangkok,36-45
+C0468,Mass,verified,RM04,2020-10-21,Chonburi,56+
+C0469,Mass,verified,RM04,2019-05-24,Khon Kaen,18-25
+C0470,HNW,verified,RM04,2020-07-20,Songkhla,18-25
+C0471,Mass,verified,RM04,2020-08-08,Chonburi,18-25
+C0472,Affluent,verified,RM09,2015-02-19,Khon Kaen,36-45
+C0473,Mass,verified,RM03,2019-05-04,Chonburi,46-55
+C0474,Mass,verified,RM06,2021-02-15,Chiang Mai,46-55
+C0475,Mass,verified,RM02,2015-03-10,Chonburi,18-25
+C0476,Mass,verified,RM01,2017-12-09,Chiang Mai,18-25
+C0477,Affluent,verified,RM01,2019-06-19,Chonburi,36-45
+C0478,Mass,pending,RM09,2019-08-29,Songkhla,46-55
+C0479,Mass,verified,RM02,2022-03-08,Chonburi,56+
+C0480,Mass,expired,RM10,2016-09-17,Khon Kaen,18-25
+C0481,Mass,pending,RM05,2015-11-20,Chonburi,26-35
+C0482,Affluent,verified,RM03,2021-01-06,Khon Kaen,46-55
+C0483,Mass,verified,RM10,2022-02-11,Bangkok,36-45
+C0484,Mass,verified,RM07,2023-03-09,Chiang Mai,18-25
+C0485,Mass,verified,RM04,2015-12-20,Songkhla,18-25
+C0486,Mass,verified,RM08,2021-11-12,Chonburi,18-25
+C0487,Mass,verified,RM05,2022-06-21,Chiang Mai,18-25
+C0488,Mass,verified,RM01,2022-12-09,Chiang Mai,18-25
+C0489,Mass,verified,RM03,2020-07-26,Khon Kaen,56+
+C0490,Mass,verified,RM09,2023-01-31,Khon Kaen,26-35
+C0491,Mass,verified,RM06,2016-06-03,Khon Kaen,18-25
+C0492,Mass,verified,RM01,2018-10-04,Songkhla,36-45
+C0493,Mass,verified,RM09,2015-09-19,Khon Kaen,56+
+C0494,Mass,pending,RM02,2020-07-25,Songkhla,56+
+C0495,Mass,verified,RM06,2015-08-16,Songkhla,56+
+C0496,Mass,verified,RM03,2019-02-15,Chiang Mai,36-45
+C0497,Mass,verified,RM02,2021-06-08,Bangkok,26-35
+C0498,Mass,verified,RM09,2015-01-11,Bangkok,18-25
+C0499,Mass,verified,RM04,2015-07-08,Songkhla,36-45
+C0500,Mass,verified,RM07,2016-09-06,Chiang Mai,18-25
+C0501,Affluent,verified,RM09,2023-01-03,Songkhla,26-35
+C0502,Affluent,verified,RM06,2017-10-13,Songkhla,36-45
+C0503,Mass,verified,RM05,2015-11-16,Chonburi,36-45
+C0504,Affluent,pending,RM02,2020-08-18,Bangkok,26-35
+C0505,Affluent,pending,RM04,2020-10-13,Bangkok,46-55
+C0506,Mass,verified,RM02,2020-03-20,Khon Kaen,36-45
+C0507,Mass,verified,RM06,2015-12-20,Chonburi,46-55
+C0508,HNW,verified,RM01,2019-02-20,Chiang Mai,36-45
+C0509,Mass,verified,RM10,2018-05-29,Chonburi,26-35
+C0510,Mass,verified,RM08,2019-02-17,Chonburi,46-55
+C0511,Mass,verified,RM04,2023-03-20,Chonburi,26-35
+C0512,Mass,verified,RM03,2015-01-27,Songkhla,18-25
+C0513,HNW,verified,RM04,2021-01-27,Khon Kaen,18-25
+C0514,Mass,verified,RM06,2015-01-06,Songkhla,36-45
+C0515,Mass,verified,RM02,2017-04-20,Chonburi,26-35
+C0516,Mass,verified,RM07,2020-07-08,Bangkok,26-35
+C0517,Mass,verified,RM05,2016-01-17,Bangkok,26-35
+C0518,Mass,verified,RM09,2019-08-19,Khon Kaen,46-55
+C0519,HNW,verified,RM02,2021-07-06,Bangkok,56+
+C0520,Mass,verified,RM03,2022-02-23,Songkhla,18-25
+C0521,Mass,verified,RM10,2021-05-14,Bangkok,46-55
+C0522,HNW,verified,RM03,2017-08-27,Khon Kaen,36-45
+C0523,Mass,pending,RM06,2019-05-29,Khon Kaen,36-45
+C0524,Mass,verified,RM08,2018-01-18,Chiang Mai,18-25
+C0525,Affluent,verified,RM04,2016-07-11,Chonburi,18-25
+C0526,Mass,verified,RM03,2016-03-08,Chiang Mai,46-55
+C0527,Affluent,verified,RM08,2018-07-10,Songkhla,18-25
+C0528,Affluent,verified,RM09,2019-01-07,Chiang Mai,46-55
+C0529,Mass,verified,RM05,2020-03-12,Khon Kaen,18-25
+C0530,Mass,verified,RM02,2016-10-07,Khon Kaen,56+
+C0531,Mass,verified,RM01,2017-05-30,Khon Kaen,26-35
+C0532,Mass,pending,RM02,2022-12-22,Chiang Mai,36-45
+C0533,Mass,verified,RM07,2020-10-04,Bangkok,36-45
+C0534,Mass,verified,RM05,2016-12-13,Bangkok,46-55
+C0535,HNW,verified,RM08,2021-03-27,Chonburi,26-35
+C0536,Mass,verified,RM02,2020-03-07,Bangkok,26-35
+C0537,Mass,verified,RM02,2015-02-18,Bangkok,26-35
+C0538,Mass,verified,RM03,2017-03-22,Songkhla,36-45
+C0539,Mass,verified,RM02,2021-07-13,Chonburi,36-45
+C0540,Mass,verified,RM02,2015-03-31,Bangkok,26-35
+C0541,Mass,verified,RM08,2016-06-11,Bangkok,36-45
+C0542,Affluent,expired,RM02,2015-06-24,Songkhla,18-25
+C0543,Mass,verified,RM03,2021-06-08,Songkhla,46-55
+C0544,Mass,verified,RM08,2015-05-01,Songkhla,46-55
+C0545,Affluent,verified,RM03,2018-12-20,Chiang Mai,26-35
+C0546,Mass,verified,RM05,2018-02-20,Songkhla,26-35
+C0547,HNW,verified,RM01,2021-11-20,Chonburi,56+
+C0548,Mass,verified,RM04,2022-04-05,Khon Kaen,46-55
+C0549,Affluent,verified,RM07,2021-03-05,Songkhla,18-25
+C0550,Mass,verified,RM02,2018-02-19,Songkhla,26-35
+C0551,Mass,verified,RM07,2017-03-27,Chonburi,26-35
+C0552,Mass,verified,RM09,2015-03-21,Songkhla,36-45
+C0553,Mass,pending,RM08,2021-02-08,Songkhla,36-45
+C0554,Mass,verified,RM10,2020-08-19,Khon Kaen,46-55
+C0555,Mass,expired,RM05,2017-01-06,Bangkok,36-45
+C0556,Mass,verified,RM10,2017-06-16,Bangkok,36-45
+C0557,Mass,pending,RM01,2020-04-16,Chonburi,36-45
+C0558,Mass,verified,RM10,2017-08-11,Chiang Mai,18-25
+C0559,Affluent,verified,RM04,2022-05-14,Chiang Mai,36-45
+C0560,Mass,verified,RM09,2015-08-18,Chiang Mai,56+
+C0561,Mass,verified,RM07,2018-12-24,Chiang Mai,26-35
+C0562,HNW,verified,RM04,2021-08-23,Khon Kaen,36-45
+C0563,Mass,verified,RM10,2015-04-26,Khon Kaen,56+
+C0564,Mass,verified,RM10,2016-08-05,Chonburi,26-35
+C0565,Mass,verified,RM08,2021-01-29,Khon Kaen,26-35
+C0566,Mass,verified,RM08,2015-06-05,Bangkok,18-25
+C0567,Mass,verified,RM04,2021-09-30,Chiang Mai,18-25
+C0568,Mass,verified,RM09,2020-05-11,Bangkok,36-45
+C0569,Mass,verified,RM10,2017-04-05,Chiang Mai,36-45
+C0570,Mass,verified,RM03,2018-08-18,Bangkok,18-25
+C0571,Mass,verified,RM03,2021-07-30,Chiang Mai,18-25
+C0572,Affluent,verified,RM09,2019-02-03,Bangkok,36-45
+C0573,Mass,verified,RM07,2021-07-28,Bangkok,36-45
+C0574,Mass,verified,RM05,2018-08-14,Chiang Mai,26-35
+C0575,Mass,verified,RM07,2022-03-03,Songkhla,36-45
+C0576,Mass,pending,RM03,2022-12-06,Chonburi,56+
+C0577,Mass,verified,RM06,2017-07-03,Chonburi,26-35
+C0578,Affluent,verified,RM07,2018-06-10,Khon Kaen,26-35
+C0579,Mass,verified,RM03,2023-03-05,Bangkok,56+
+C0580,Affluent,verified,RM07,2021-05-13,Bangkok,26-35
+C0581,Mass,verified,RM10,2018-07-27,Chonburi,26-35
+C0582,Mass,verified,RM10,2016-03-02,Songkhla,26-35
+C0583,Mass,verified,RM06,2015-11-15,Chiang Mai,36-45
+C0584,HNW,verified,RM06,2016-11-18,Bangkok,36-45
+C0585,Mass,verified,RM08,2015-02-16,Khon Kaen,26-35
+C0586,Mass,verified,RM04,2022-10-10,Bangkok,36-45
+C0587,Mass,verified,RM05,2016-03-18,Bangkok,18-25
+C0588,Mass,verified,RM07,2019-11-30,Songkhla,26-35
+C0589,Affluent,verified,RM07,2020-07-12,Songkhla,36-45
+C0590,Mass,pending,RM09,2019-03-18,Bangkok,46-55
+C0591,Mass,verified,RM10,2022-04-20,Chiang Mai,26-35
+C0592,Mass,verified,RM08,2015-10-29,Bangkok,36-45
+C0593,Mass,verified,RM01,2018-07-29,Khon Kaen,18-25
+C0594,Mass,verified,RM02,2018-11-01,Chiang Mai,46-55
+C0595,Mass,verified,RM03,2023-03-18,Bangkok,56+
+C0596,Affluent,verified,RM02,2018-10-16,Chonburi,56+
+C0597,Affluent,verified,RM08,2022-11-25,Bangkok,46-55
+C0598,Mass,verified,RM03,2021-10-23,Songkhla,26-35
+C0599,Mass,verified,RM01,2016-02-19,Khon Kaen,26-35
+C0600,Affluent,verified,RM04,2019-08-04,Chonburi,56+
+C0601,Affluent,verified,RM05,2022-05-29,Khon Kaen,36-45
+C0602,Mass,verified,RM04,2016-01-28,Bangkok,46-55
+C0603,Mass,verified,RM10,2021-03-01,Songkhla,26-35
+C0604,Affluent,verified,RM01,2019-01-17,Bangkok,46-55
+C0605,Mass,verified,RM02,2018-04-21,Chonburi,46-55
+C0606,Mass,verified,RM04,2016-02-02,Bangkok,26-35
+C0607,Mass,verified,RM03,2022-02-27,Khon Kaen,18-25
+C0608,Mass,verified,RM08,2016-04-18,Khon Kaen,46-55
+C0609,Mass,verified,RM08,2020-06-26,Khon Kaen,18-25
+C0610,Mass,verified,RM09,2019-05-07,Chiang Mai,36-45
+C0611,Mass,verified,RM07,2019-02-22,Chiang Mai,46-55
+C0612,Mass,verified,RM01,2017-12-14,Songkhla,46-55
+C0613,Mass,verified,RM05,2017-07-15,Khon Kaen,56+
+C0614,Affluent,verified,RM01,2016-09-11,Bangkok,18-25
+C0615,Affluent,verified,RM06,2021-01-26,Songkhla,56+
+C0616,Mass,verified,RM04,2021-03-17,Bangkok,46-55
+C0617,Mass,verified,RM09,2019-09-11,Chonburi,46-55
+C0618,Mass,verified,RM10,2017-08-23,Songkhla,36-45
+C0619,Mass,verified,RM02,2019-06-06,Bangkok,56+
+C0620,Mass,verified,RM10,2020-10-17,Chonburi,56+
+C0621,Affluent,verified,RM03,2016-05-07,Songkhla,26-35
+C0622,Mass,verified,RM03,2017-05-17,Chiang Mai,26-35
+C0623,Mass,verified,RM01,2019-10-01,Bangkok,46-55
+C0624,Mass,verified,RM04,2022-01-13,Chiang Mai,56+
+C0625,Affluent,verified,RM05,2018-08-02,Bangkok,18-25
+C0626,Mass,verified,RM07,2021-03-28,Songkhla,56+
+C0627,Mass,verified,RM06,2018-02-05,Chonburi,46-55
+C0628,Mass,verified,RM01,2022-11-08,Chonburi,56+
+C0629,Mass,verified,RM09,2019-09-15,Bangkok,46-55
+C0630,Mass,verified,RM03,2016-08-30,Chonburi,56+
+C0631,Affluent,verified,RM10,2016-02-15,Bangkok,56+
+C0632,HNW,verified,RM02,2018-03-17,Chonburi,36-45
+C0633,Affluent,verified,RM07,2017-12-17,Songkhla,46-55
+C0634,Affluent,verified,RM10,2021-10-30,Songkhla,18-25
+C0635,Mass,expired,RM03,2018-02-02,Songkhla,26-35
+C0636,Mass,verified,RM10,2021-10-29,Songkhla,18-25
+C0637,Mass,verified,RM07,2018-09-19,Chiang Mai,18-25
+C0638,Mass,verified,RM08,2018-01-05,Khon Kaen,18-25
+C0639,Mass,verified,RM06,2018-05-26,Khon Kaen,36-45
+C0640,Affluent,verified,RM08,2022-10-22,Bangkok,26-35
+C0641,Mass,verified,RM03,2018-05-15,Songkhla,36-45
+C0642,Affluent,verified,RM05,2023-03-05,Songkhla,56+
+C0643,Mass,verified,RM02,2017-02-08,Songkhla,26-35
+C0644,Mass,verified,RM07,2020-06-07,Chonburi,36-45
+C0645,Affluent,verified,RM01,2020-10-11,Chiang Mai,18-25
+C0646,HNW,verified,RM05,2022-12-16,Chonburi,46-55
+C0647,HNW,verified,RM03,2020-11-17,Chonburi,18-25
+C0648,Affluent,verified,RM03,2017-02-28,Chiang Mai,18-25
+C0649,Affluent,verified,RM04,2015-05-16,Songkhla,18-25
+C0650,Mass,verified,RM06,2022-11-26,Chiang Mai,36-45
+C0651,Mass,verified,RM06,2020-03-16,Chonburi,46-55
+C0652,Mass,pending,RM02,2022-08-22,Bangkok,26-35
+C0653,Mass,verified,RM06,2020-06-25,Chonburi,46-55
+C0654,Mass,pending,RM03,2020-04-27,Chonburi,56+
+C0655,Mass,verified,RM06,2018-11-11,Chiang Mai,36-45
+C0656,Affluent,verified,RM02,2018-03-13,Bangkok,46-55
+C0657,Mass,verified,RM01,2016-10-29,Chonburi,26-35
+C0658,Mass,verified,RM04,2022-04-05,Chiang Mai,26-35
+C0659,Mass,pending,RM05,2022-04-22,Songkhla,56+
+C0660,Affluent,pending,RM01,2022-08-26,Bangkok,46-55
+C0661,HNW,verified,RM03,2022-04-05,Chiang Mai,56+
+C0662,HNW,verified,RM01,2017-07-05,Khon Kaen,56+
+C0663,Affluent,verified,RM05,2022-12-29,Khon Kaen,46-55
+C0664,Mass,verified,RM07,2018-11-29,Songkhla,36-45
+C0665,Mass,verified,RM04,2020-03-26,Khon Kaen,56+
+C0666,Mass,verified,RM10,2019-06-15,Chonburi,18-25
+C0667,Mass,verified,RM01,2020-09-26,Khon Kaen,56+
+C0668,Mass,verified,RM10,2021-10-30,Khon Kaen,36-45
+C0669,Mass,verified,RM02,2020-05-27,Bangkok,36-45
+C0670,Mass,verified,RM05,2022-03-08,Khon Kaen,36-45
+C0671,Affluent,verified,RM05,2022-05-11,Khon Kaen,26-35
+C0672,Affluent,verified,RM03,2020-10-19,Chiang Mai,18-25
+C0673,Mass,verified,RM10,2019-07-14,Khon Kaen,26-35
+C0674,Mass,verified,RM01,2022-05-08,Songkhla,36-45
+C0675,Mass,verified,RM05,2019-09-11,Songkhla,46-55
+C0676,Mass,verified,RM01,2021-07-16,Chonburi,26-35
+C0677,Mass,verified,RM06,2023-02-23,Chiang Mai,56+
+C0678,Mass,verified,RM08,2022-07-14,Khon Kaen,56+
+C0679,HNW,verified,RM05,2016-11-27,Chonburi,26-35
+C0680,Mass,verified,RM05,2016-02-04,Songkhla,26-35
+C0681,HNW,verified,RM05,2023-02-18,Chonburi,26-35
+C0682,Mass,verified,RM06,2022-05-04,Bangkok,26-35
+C0683,Mass,verified,RM06,2017-07-03,Khon Kaen,46-55
+C0684,Mass,verified,RM06,2019-03-03,Khon Kaen,56+
+C0685,Affluent,verified,RM05,2020-03-14,Bangkok,46-55
+C0686,Mass,verified,RM01,2022-02-11,Chonburi,56+
+C0687,Mass,verified,RM10,2015-10-19,Songkhla,26-35
+C0688,Affluent,verified,RM09,2016-05-05,Songkhla,56+
+C0689,Mass,verified,RM05,2019-08-20,Bangkok,26-35
+C0690,Mass,verified,RM03,2017-03-31,Khon Kaen,46-55
+C0691,Mass,verified,RM10,2020-02-18,Chiang Mai,36-45
+C0692,Mass,verified,RM03,2015-11-28,Songkhla,36-45
+C0693,Mass,verified,RM03,2018-07-07,Bangkok,18-25
+C0694,Mass,verified,RM08,2018-01-25,Chiang Mai,26-35
+C0695,Mass,verified,RM10,2016-10-10,Songkhla,18-25
+C0696,Mass,verified,RM03,2021-11-21,Songkhla,46-55
+C0697,HNW,verified,RM07,2019-10-24,Songkhla,46-55
+C0698,Mass,verified,RM01,2015-06-04,Chonburi,26-35
+C0699,Mass,verified,RM06,2015-02-27,Khon Kaen,56+
+C0700,Mass,verified,RM04,2015-03-15,Bangkok,26-35
+C0701,Mass,verified,RM04,2022-10-11,Khon Kaen,36-45
+C0702,Mass,verified,RM03,2016-02-25,Songkhla,56+
+C0703,Affluent,verified,RM10,2018-06-07,Chiang Mai,18-25
+C0704,Mass,verified,RM01,2018-05-06,Khon Kaen,46-55
+C0705,Mass,verified,RM09,2021-09-08,Chonburi,36-45
+C0706,Mass,verified,RM07,2022-09-14,Chiang Mai,36-45
+C0707,Mass,verified,RM08,2019-01-11,Chiang Mai,26-35
+C0708,HNW,verified,RM07,2015-03-20,Chiang Mai,26-35
+C0709,Mass,verified,RM03,2017-05-15,Bangkok,56+
+C0710,Mass,verified,RM09,2016-11-23,Bangkok,36-45
+C0711,Affluent,verified,RM01,2019-03-17,Khon Kaen,56+
+C0712,Affluent,verified,RM10,2015-07-19,Chonburi,18-25
+C0713,Mass,verified,RM02,2022-05-01,Bangkok,18-25
+C0714,Affluent,verified,RM02,2019-09-04,Songkhla,46-55
+C0715,Affluent,verified,RM02,2021-02-19,Khon Kaen,46-55
+C0716,Mass,verified,RM03,2017-04-21,Bangkok,36-45
+C0717,Affluent,verified,RM07,2022-06-03,Bangkok,56+
+C0718,Mass,verified,RM05,2021-12-25,Chonburi,26-35
+C0719,Mass,verified,RM07,2016-03-05,Chonburi,56+
+C0720,Mass,verified,RM02,2018-03-03,Bangkok,18-25
+C0721,Mass,verified,RM08,2017-03-24,Chonburi,26-35
+C0722,Mass,verified,RM05,2020-11-12,Chiang Mai,36-45
+C0723,Affluent,verified,RM07,2018-04-24,Chiang Mai,18-25
+C0724,Mass,verified,RM09,2020-07-26,Chiang Mai,46-55
+C0725,HNW,verified,RM06,2017-08-18,Bangkok,18-25
+C0726,HNW,verified,RM02,2016-03-28,Chonburi,46-55
+C0727,Mass,verified,RM03,2016-01-04,Chonburi,18-25
+C0728,HNW,expired,RM02,2017-11-14,Chiang Mai,46-55
+C0729,Mass,verified,RM05,2017-12-17,Songkhla,18-25
+C0730,Mass,pending,RM02,2016-12-16,Bangkok,36-45
+C0731,Mass,verified,RM06,2022-08-04,Khon Kaen,46-55
+C0732,Affluent,verified,RM02,2016-01-25,Bangkok,18-25
+C0733,Mass,pending,RM03,2022-06-10,Chiang Mai,36-45
+C0734,Mass,verified,RM06,2019-11-28,Chonburi,36-45
+C0735,Affluent,verified,RM02,2019-03-07,Khon Kaen,26-35
+C0736,Mass,verified,RM02,2019-06-30,Songkhla,46-55
+C0737,Mass,verified,RM05,2019-04-29,Songkhla,46-55
+C0738,Mass,verified,RM03,2016-04-08,Chiang Mai,18-25
+C0739,Affluent,pending,RM03,2016-02-29,Songkhla,56+
+C0740,Affluent,verified,RM08,2021-05-19,Songkhla,26-35
+C0741,Mass,verified,RM10,2019-04-05,Khon Kaen,56+
+C0742,Mass,verified,RM01,2022-09-04,Chiang Mai,46-55
+C0743,Mass,verified,RM08,2016-04-07,Songkhla,46-55
+C0744,Mass,verified,RM01,2015-09-17,Khon Kaen,36-45
+C0745,Mass,verified,RM01,2022-11-25,Chonburi,56+
+C0746,Mass,verified,RM10,2017-07-06,Khon Kaen,56+
+C0747,Mass,verified,RM09,2022-09-20,Chonburi,18-25
+C0748,Mass,verified,RM07,2022-06-03,Chiang Mai,46-55
+C0749,Mass,verified,RM06,2022-06-11,Songkhla,26-35
+C0750,Affluent,verified,RM09,2021-11-15,Bangkok,18-25
+C0751,Mass,verified,RM03,2020-09-01,Songkhla,46-55
+C0752,Mass,pending,RM03,2015-11-03,Songkhla,36-45
+C0753,Mass,verified,RM04,2018-09-17,Khon Kaen,18-25
+C0754,Mass,verified,RM09,2017-07-01,Chonburi,46-55
+C0755,Mass,verified,RM07,2017-08-20,Bangkok,46-55
+C0756,HNW,verified,RM08,2021-06-05,Songkhla,18-25
+C0757,Mass,verified,RM08,2020-01-06,Khon Kaen,18-25
+C0758,Mass,verified,RM08,2022-04-30,Bangkok,18-25
+C0759,Mass,verified,RM07,2019-08-16,Bangkok,56+
+C0760,HNW,verified,RM09,2015-01-01,Bangkok,56+
+C0761,Mass,verified,RM10,2022-02-24,Khon Kaen,56+
+C0762,HNW,verified,RM09,2017-04-27,Songkhla,36-45
+C0763,Affluent,pending,RM06,2015-08-11,Chiang Mai,46-55
+C0764,Mass,verified,RM06,2021-04-13,Chonburi,56+
+C0765,Mass,verified,RM08,2023-01-14,Khon Kaen,46-55
+C0766,Mass,verified,RM02,2016-02-04,Chiang Mai,18-25
+C0767,Affluent,expired,RM06,2018-12-25,Khon Kaen,56+
+C0768,Mass,verified,RM09,2019-03-12,Bangkok,18-25
+C0769,Mass,verified,RM03,2020-07-09,Chiang Mai,46-55
+C0770,Mass,verified,RM02,2017-11-07,Chonburi,26-35
+C0771,HNW,verified,RM04,2016-05-09,Songkhla,26-35
+C0772,Affluent,verified,RM08,2017-02-19,Khon Kaen,18-25
+C0773,Affluent,verified,RM07,2015-07-10,Chonburi,18-25
+C0774,Affluent,pending,RM08,2020-02-17,Chonburi,56+
+C0775,Mass,verified,RM03,2020-08-05,Bangkok,56+
+C0776,Mass,verified,RM01,2021-03-16,Songkhla,56+
+C0777,Mass,verified,RM08,2020-09-13,Chiang Mai,56+
+C0778,Affluent,verified,RM03,2023-03-12,Chiang Mai,18-25
+C0779,Mass,verified,RM07,2022-05-17,Chonburi,56+
+C0780,Mass,verified,RM06,2020-08-26,Songkhla,46-55
+C0781,Mass,verified,RM10,2022-10-07,Chiang Mai,36-45
+C0782,Mass,verified,RM07,2018-11-05,Khon Kaen,46-55
+C0783,Mass,verified,RM03,2016-07-19,Songkhla,56+
+C0784,Mass,verified,RM09,2018-05-09,Chonburi,36-45
+C0785,Mass,verified,RM09,2022-02-04,Chiang Mai,26-35
+C0786,Affluent,verified,RM04,2021-12-31,Khon Kaen,36-45
+C0787,Mass,verified,RM03,2022-12-19,Chiang Mai,56+
+C0788,Mass,verified,RM09,2022-10-14,Khon Kaen,18-25
+C0789,HNW,verified,RM06,2021-04-22,Songkhla,56+
+C0790,Affluent,verified,RM10,2022-06-25,Songkhla,56+
+C0791,Mass,verified,RM05,2019-09-27,Bangkok,56+
+C0792,HNW,verified,RM02,2015-04-14,Songkhla,26-35
+C0793,Mass,pending,RM01,2022-07-08,Bangkok,26-35
+C0794,Mass,verified,RM05,2016-10-21,Khon Kaen,36-45
+C0795,Mass,verified,RM03,2015-09-12,Khon Kaen,26-35
+C0796,Mass,verified,RM09,2015-05-13,Khon Kaen,46-55
+C0797,HNW,verified,RM02,2021-11-28,Chonburi,26-35
+C0798,Mass,pending,RM09,2019-05-12,Chiang Mai,56+
+C0799,Mass,verified,RM05,2022-10-09,Bangkok,46-55
+C0800,Affluent,verified,RM07,2019-09-03,Khon Kaen,56+
