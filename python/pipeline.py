@@ -2,111 +2,168 @@ import argparse
 import pandas as pd
 import os
 import numpy as np
+from sqlalchemy import create_engine, inspect, text
+import argparse
+
+import urllib
+
+def get_hour_bucket(hour):
+    if 0 <= hour <= 5:
+        return 'night'
+    elif 6 <= hour <= 11:
+        return 'morning'
+    elif 12 <= hour <= 17:
+        return 'afternoon'
+    else:
+        return 'evening'
 
 def run_pipeline(run_date):
 
     try:
-        df_accounts = pd.read_csv('data/accounts.csv')
-        df_branches = pd.read_csv('data/branches.csv')
-        df_customers = pd.read_csv('data/customers.csv')
-        df_txn = pd.read_csv('data/transactions.csv')
+        df_accounts = pd.read_csv('../data/accounts.csv')
+        df_branches = pd.read_csv('../data/branches.csv')
+        df_customers = pd.read_csv('../data/customers.csv')
+        df_txn = pd.read_csv('../data/transactions.csv')
+        # df_txn = pd.read_csv('../data/transactions_june_2026.csv')
     except FileNotFoundError as e:
-        print(f"File not found: {e}")
+        print(f'File not found: {e}')
         return
 
     # get transaction only for run_date
     df_txn_daily = df_txn[df_txn['txn_date'] == run_date].copy()
     
     if df_txn_daily.empty:
-        print(f"No transactions found for date: {run_date}")
+        print(f'No transactions found for date: {run_date}')
         return
         
-    print(f"Found {len(df_txn_daily)} transactions for {run_date}")
+    print(f'Found {len(df_txn_daily)} transactions for {run_date}')
     
-    is_valid = (
-        df_txn_daily['account_id'].notna() & 
-        df_txn_daily['amount'].notna() & 
-        (df_txn_daily['amount'] > 0) & 
-        df_txn_daily['txn_type'].isin(['deposit', 'withdrawal', 'transfer'])
-    )
+    ####reject transactions
+    #FK is not null
+    df_txn_daily['reject_reason'] = ''
+    txn_null_fk = df_txn_daily['account_id'].isna() | df_txn_daily['ref_branch'].isna()
+    df_txn_daily.loc[txn_null_fk, 'reject_reason'] = "Null FK"
 
+    #wrong business values
+    txn_bad_amount = df_txn_daily['amount'].isna() | (df_txn_daily['amount'] < 0)
+    df_txn_daily.loc[txn_bad_amount, 'reject_reason'] = "Amount < 0 or null"
 
+    txn_rejected = df_txn_daily['reject_reason'] != ''
+    df_rejected = df_txn_daily[txn_rejected].copy()
+    df_clean_txn = df_txn_daily[~txn_rejected].copy()
 
+    df_clean_txn = df_clean_txn.drop(columns=['reject_reason'])
 
-    # Join Transactions with Accounts and Customers
-    # This provides the necessary segment and account type for each transaction
-    df_merged = df_txn_daily.merge(df_acc, on='account_id', how='left')
-    df_merged = df_merged.merge(df_cust, on='customer_id', how='left')
+    if not os.path.exists('../output'):
+        os.makedirs('../output')
+        
+    if not df_rejected.empty:
+        df_rejected.to_csv(f"../output/rejected_{run_date}.csv",index=False)
+        print(f'Rejected transactions saved to ../output/rejected_{run_date}.csv')
 
-    # Convert datetime column to pandas datetime object for time-based operations
-    df_merged['txn_datetime'] = pd.to_datetime(df_merged['txn_datetime'])
+    if df_clean_txn.empty:
+        print('No valid transactions to process.')
+        return
 
-    # --- Calculate Derived Columns ---
+    ### Clean data
+    #FK is not null
+    df_clean_acc = df_accounts[df_accounts['account_id'].notna()].copy()
+    df_clean_cust = df_customers[df_customers['customer_id'].notna()].copy()
+    df_clean_branch = df_branches[df_branches['branch_id'].notna()].copy()
 
-    # 1. is_high_value: True if amount >= 100,000 THB
+    #check datetime format
+    df_clean_txn['txn_datetime'] = pd.to_datetime(df_clean_txn['txn_datetime'], errors='coerce').copy()
+    df_clean_txn['txn_date'] = pd.to_datetime(df_clean_txn['txn_date'], errors='coerce').copy()
+    df_clean_cust['join_date'] = pd.to_datetime(df_clean_cust['join_date'], errors='coerce').copy()
+    df_clean_acc['open_date'] = pd.to_datetime(df_clean_acc['open_date'], errors='coerce').copy()
+
+    #wrong business values
+    df_clean_acc = df_clean_acc[(df_clean_acc['current_balance'] > 0) & (df_clean_acc['credit_limit'] > 0)].copy()
+
+    df_clean_txn['txn_id'] = df_clean_txn['txn_id'].str.split('_').str[0] #T0009252_DUP
+    df_clean_txn['status'] = df_clean_txn['status'].replace({'SUCC': 'success'}) #SUCC -> success
+
+    #drop duplicates 
+    df_clean_txn = df_clean_txn.drop_duplicates()
+    df_clean_cust = df_clean_cust.drop_duplicates()
+    df_clean_acc = df_clean_acc.drop_duplicates()
+    df_clean_branch = df_clean_branch.drop_duplicates()
+
+    ###merge data
+    df_merged = df_clean_txn.merge(df_clean_acc, on='account_id', how='left')
+    df_merged = df_merged.merge(df_clean_cust, on='customer_id', how='left')
+    df_merged = df_merged.merge(df_clean_branch, left_on='ref_branch', right_on='branch_id', how='left')
+
+    #new columns
     df_merged['is_high_value'] = df_merged['amount'] >= 100000
-
-    # 2. year_month: format YYYY-MM
-    df_merged['year_month'] = df_merged['txn_datetime'].dt.strftime('%Y-%m')
-
-    # 3. is_weekend: True if Saturday (5) or Sunday (6)
+    df_merged['year_month'] = df_merged['txn_date'].dt.strftime('%Y-%m')
     df_merged['is_weekend'] = df_merged['txn_datetime'].dt.dayofweek.isin([5, 6])
-
-    # 4. hour_bucket: categorize into night/morning/afternoon/evening
-    def get_hour_bucket(hour):
-        if 0 <= hour < 6: return 'night'
-        elif 6 <= hour < 12: return 'morning'
-        elif 12 <= hour < 18: return 'afternoon'
-        else: return 'evening'
     df_merged['hour_bucket'] = df_merged['txn_datetime'].dt.hour.apply(get_hour_bucket)
-
-    # 5. signed_amount: deposit is positive (+), withdrawal/transfer is negative (-)
     df_merged['signed_amount'] = np.where(
-        df_merged['txn_type'] == 'deposit', 
-        df_merged['amount'], 
-        -df_merged['amount']
-    )
+    (df_merged['txn_type'] == 'deposit') | (df_merged['txn_type'] == 'refund'),
+    df_merged['amount'], 
+    -df_merged['amount'])
+    df_merged = df_merged.sort_values(by=['account_id','txn_datetime']).reset_index(drop=True)
+    running_numeric = df_merged.groupby('account_id')['signed_amount'].cumsum()
+    df_merged['running_balance'] = running_numeric.fillna(0).astype(float)
+    print(df_merged.head())
 
-    # 6. running_balance: cumulative balance per account sorted by transaction time
-    df_merged = df_merged.sort_values(by=['account_id', 'txn_datetime'])
-    df_merged['running_balance'] = df_merged.groupby('account_id')['signed_amount'].cumsum()
-
-    print("✅ Derived columns created successfully.")
-
-    # ==========================================
-    # 3. BUILD MART: Aggregate data for BI
-    # ==========================================
-    print("\n📊 [3/4] Building Data Mart (Aggregating)...")
-    
-    # Aggregate transaction amount and count grouped by channel and segment
-    data_mart = df_merged.groupby(['channel', 'segment']).agg(
+    #data mart
+    df_mart = df_merged.groupby(['channel', 'segment']).agg(
+        avg_amount=('amount', 'mean'),
         total_amount=('amount', 'sum'),
-        txn_count=('txn_id', 'count')
+        total_transactions=('txn_id','count'),
+        total_customers=('customer_id','nunique'),
+        max_deposit=('amount', lambda x: x[df_merged.loc[x.index, 'txn_type'] == 'deposit'].max()),
+        max_withdraw=('amount', lambda x: x[df_merged.loc[x.index, 'txn_type'] == 'withdrawal'].max()),
+        min_deposit=('amount', lambda x: x[df_merged.loc[x.index, 'txn_type'] == 'deposit'].min()),
+        min_withdraw=('amount', lambda x: x[df_merged.loc[x.index, 'txn_type'] == 'withdrawal'].min()),
     ).reset_index()
-    
-    print("\n✨ Data Mart Preview (BI Report):")
-    print(data_mart.to_markdown(index=False))
+    df_mart['run_date'] = run_date
+    print(df_mart.head())
 
-    # ==========================================
-    # 4. SAVE OUTPUT: Save results as Parquet
-    # ==========================================
-    print("\n💾 [4/4] Saving output files...")
-    os.makedirs("output", exist_ok=True)
-    
-    # Save the cleaned and enriched daily transactions
-    clean_file_path = f"output/clean_{run_date}.parquet"
-    df_merged.to_parquet(clean_file_path, index=False)
-    
-    # Save the daily aggregated Data Mart (preparation for DB2 loading)
-    mart_file_path = f"output/mart_{run_date}.parquet"
-    data_mart.to_parquet(mart_file_path, index=False)
-    
-    print(f"✅ Files successfully saved:\n - {clean_file_path}\n - {mart_file_path}")
-    print("🎉 Pipeline completed successfully!")
+    #save to parquet
+    if not os.path.exists('../output'):
+        os.makedirs('../output')
+    try:
+        df_mart.to_parquet(f'../output/clean_{run_date}.parquet', index=False)
+        print(f'Data saved to ../output/clean_{run_date}.parquet')
+    except Exception as e:
+        print(f'Error saving data to parquet: {e}')
 
-if __name__ == "__main__":
+    #Upsert DB2
+    #ibm_db_sa://user:password@host:port/database
+    # con_db2='ibm_db_sa://db2inst1:P@ssw0rd123@localhost:50000/abc_db'
+    db2_password_escaped = urllib.parse.quote('P@ssw0rd123', safe='')
+    con_db2 = f'ibm_db_sa://db2inst1:{db2_password_escaped}@localhost:50000/abc_db'
+    # con_db2='ibm_db_sa://db2inst1:password@localhost:50000/abc_db'
+    try:
+        engine = create_engine(con_db2)
+        with engine.begin() as conn:
+            if not inspect(engine).has_table('channel_segment_mart'):
+                print('Table channel_segment_mart does not exist. Creating table')
+                with open('../db2/schema.sql', 'r') as f:
+                    schema_sql = f.read()
+                conn.execute(text(schema_sql))
+                print('Table channel_segment_mart created successfully')
+            else: 
+                delete_txn = f'DELETE FROM channel_segment_mart WHERE run_date = \'{run_date}\''
+                conn.execute(text(delete_txn))
+                print(f'Delete existing records for run_date {run_date} completed')
+            df_mart.to_sql('channel_segment_mart', con=conn, if_exists='append', index=False)
+            print('Data upserted to DB2 successfully')
+
+    except Exception as e:
+        print(f'Error upserting data to DB2: {e}')
+
+if __name__ == '__main__':
+
     parser = argparse.ArgumentParser()
-    parser.add_argument("--run_date", required=True, help="Run date in YYYY-MM-DD format")
+    parser.add_argument(
+        '--run_date', 
+        type=str, 
+        required=True,
+        help='YYYY-MM-DD format'
+    )
     args = parser.parse_args()
-    
-    run_pipeline(args.run_date)
+    run_pipeline(args.run_date) #2025-02-03

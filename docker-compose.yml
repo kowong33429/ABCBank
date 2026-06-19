@@ -5,10 +5,11 @@ services:
     image: icr.io/db2_community/db2:latest
     container_name: abc_bank_db2
     privileged: true
+    shm_size: 1g
     environment:
       - LICENSE=accept
       - DB2INSTANCE=db2inst1
-      - DB2INST1_PASSWORD=password
+      - DB2INST1_PASSWORD=P@ssw0rd123
       - DBNAME=abc_db
     ports:
       - "50000:50000"
