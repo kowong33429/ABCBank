@@ -117,10 +117,10 @@ def run_pipeline(run_date):
     ).withColumn('run_date', F.lit(run_date))
 
     #save to parquet
-    if not os.path.exists('../output'):
-        os.makedirs('../output')
+    if not os.path.exists('spark/output'):
+        os.makedirs('spark/output')
     try:
-        df_mart.write.mode('append').partitionBy('run_date').parquet('spark/output')
+        df_mart.coalesce(1).write.mode('append').partitionBy('run_date').parquet('spark/output')
         print(f'Data successfully saved with partition run_date={run_date}')
     except Exception as e:
         print(f'Error saving data to parquet: {e}')
