@@ -1,0 +1,173 @@
+import argparse
+import os
+import urllib
+from sqlalchemy import create_engine, inspect, text
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
+from pyspark.sql.window import Window
+
+def run_pipeline(run_date):
+    spark = SparkSession.builder \
+        .appName('ABC_bank_pipeline') \
+        .getOrCreate()
+
+    try:
+        df_accounts = spark.read.csv('../data/accounts.csv', header=True, inferSchema=True)
+        df_branches = spark.read.csv('../data/branches.csv', header=True, inferSchema=True)
+        df_customers = spark.read.csv('../data/customers.csv', header=True, inferSchema=True)
+        df_txn = spark.read.csv('../data/transactions.csv', header=True, inferSchema=True)
+    except Exception as e:
+        print(f'Error reading files: {e}')
+        return
+
+    # get transaction only for run_date
+    df_txn_daily = df_txn.filter(F.to_date(F.col('txn_date')) == F.to_date(F.lit(run_date)))
+    
+    if df_txn_daily.isEmpty():
+        print(f'No transactions found for date: {run_date}')
+        return
+        
+    print(f'Found {df_txn_daily.count()} transactions for {run_date}')
+    
+    ####reject transactions
+    #FK is not null
+    df_txn_daily = df_txn_daily.withColumn(
+        'reject_reason',
+        F.when(F.col('account_id').isNull() | F.col('ref_branch').isNull(), 'Null FK')
+         .when(F.col('amount').isNull() | (F.col('amount') < 0), 'Amount < 0 or null')
+         .otherwise('')
+    )
+
+    df_rejected = df_txn_daily.filter(F.col('reject_reason') != '')
+    df_clean_txn = df_txn_daily.filter(F.col('reject_reason') == '').drop('reject_reason')
+
+    if not os.path.exists('../output'):
+        os.makedirs('../output')
+        
+    if not df_rejected.isEmpty():
+        df_rejected.toPandas().to_csv(f'../output/rejected_{run_date}.csv', index=False)
+        print(f'Rejected transactions saved to ../output/rejected_{run_date}.csv')
+
+    if df_clean_txn.isEmpty():
+        print('No valid transactions to process.')
+        return
+
+    ### Clean data
+    #FK is not null
+    df_clean_acc = df_accounts.filter(F.col('account_id').isNotNull())
+    df_clean_cust = df_customers.filter(F.col('customer_id').isNotNull())
+    df_clean_branch = df_branches.filter(F.col('branch_id').isNotNull())
+
+    #check datetime format
+    df_clean_txn = df_clean_txn.withColumn('txn_datetime', F.to_timestamp('txn_datetime')) \
+                               .withColumn('txn_date', F.to_date('txn_date'))
+    df_clean_cust = df_clean_cust.withColumn('join_date', F.to_date('join_date'))
+    df_clean_acc = df_clean_acc.withColumn('open_date', F.to_date('open_date'))
+
+    #wrong business values
+    df_clean_acc = df_clean_acc.filter((F.col('current_balance') > 0) & (F.col('credit_limit') > 0))
+
+    df_clean_txn = df_clean_txn.withColumn('txn_id', F.split(F.col('txn_id'), '_').getItem(0)) #T0009252_DUP
+    df_clean_txn = df_clean_txn.withColumn('status', F.when(F.col('status') == 'SUCC', 'success').otherwise(F.col('status'))) #SUCC -> success
+
+    #drop duplicates 
+    df_clean_txn = df_clean_txn.dropDuplicates()
+    df_clean_cust = df_clean_cust.dropDuplicates()
+    df_clean_acc = df_clean_acc.dropDuplicates()
+    df_clean_branch = df_clean_branch.dropDuplicates()
+
+    ###merge data
+    df_merged = df_clean_txn.join(df_clean_acc, on='account_id', how='left') \
+                            .join(df_clean_cust, on='customer_id', how='left') \
+                            .join(df_clean_branch, df_clean_txn['ref_branch'] == df_clean_branch['branch_id'], how='left')
+
+    #new columns
+    df_merged = df_merged.withColumn('is_high_value', F.col('amount') >= 100000) \
+                         .withColumn('year_month', F.date_format('txn_date', 'yyyy-MM')) \
+                         .withColumn('is_weekend', F.dayofweek('txn_datetime').isin([1, 7])) \
+                         .withColumn('hour', F.hour('txn_datetime'))
+                         
+    df_merged = df_merged.withColumn(
+        'hour_bucket',
+        F.when(F.col('hour').between(0, 5), 'night')
+         .when(F.col('hour').between(6, 11), 'morning')
+         .when(F.col('hour').between(12, 17), 'afternoon')
+         .otherwise('evening')
+    ).drop('hour')
+
+    df_merged = df_merged.withColumn(
+        'signed_amount',
+        F.when(F.col('txn_type').isin(['deposit', 'refund']), F.col('amount'))
+         .otherwise(-F.col('amount'))
+    )
+
+    window_spec = Window.partitionBy('account_id').orderBy('txn_datetime')
+    df_merged = df_merged.withColumn('running_balance', F.sum('signed_amount').over(window_spec))
+
+    #data mart
+    df_mart = df_merged.groupBy('channel', 'segment').agg(
+        F.avg('amount').alias('avg_amount'),
+        F.sum('amount').alias('total_amount'),
+        F.count('txn_id').alias('total_transactions'),
+        F.countDistinct('customer_id').alias('total_customers'),
+        F.max(F.when(F.col('txn_type') == 'deposit', F.col('amount'))).alias('max_deposit'),
+        F.max(F.when(F.col('txn_type') == 'withdrawal', F.col('amount'))).alias('max_withdraw'),
+        F.min(F.when(F.col('txn_type') == 'deposit', F.col('amount'))).alias('min_deposit'),
+        F.min(F.when(F.col('txn_type') == 'withdrawal', F.col('amount'))).alias('min_withdraw')
+    ).withColumn('run_date', F.lit(run_date))
+
+    #save to parquet
+    if not os.path.exists('../output'):
+        os.makedirs('../output')
+    try:
+        df_mart.write.mode('append').partitionBy('run_date').parquet('spark/output')
+        print(f'Data successfully saved with partition run_date={run_date}')
+    except Exception as e:
+        print(f'Error saving data to parquet: {e}')
+
+    #Upsert DB2
+    db2_password_escaped = urllib.parse.quote('P@ssw0rd123', safe='')
+    con_db2 = f'ibm_db_sa://db2inst1:{db2_password_escaped}@localhost:50000/abc_db'
+    
+    jdbc_url = 'jdbc:db2://localhost:50000/abc_db'
+    db2_properties = {
+        'user': 'db2inst1',
+        'password': 'P@ssw0rd123',
+        'driver': 'com.ibm.db2.jcc.DB2Driver'
+    }
+
+    try:
+        engine = create_engine(con_db2)
+        with engine.begin() as conn:
+            if not inspect(engine).has_table('channel_segment_mart'):
+                print('Table channel_segment_mart does not exist. Creating table')
+                with open('../db2/schema.sql', 'r') as f:
+                    schema_sql = f.read()
+                conn.execute(text(schema_sql))
+                print('Table channel_segment_mart created successfully')
+            else: 
+                delete_txn = f'DELETE FROM channel_segment_mart WHERE run_date = \'{run_date}\''
+                conn.execute(text(delete_txn))
+                print(f'Delete existing records for run_date {run_date} completed')
+
+        df_mart.write.jdbc(
+            url=jdbc_url, 
+            table="channel_segment_mart", 
+            mode="append", 
+            properties=db2_properties
+        )
+        print('Data upserted to DB2 via JDBC successfully')
+
+    except Exception as e:
+        print(f'Error upserting data to DB2: {e}')
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        '--run_date', 
+        type=str, 
+        required=True, 
+        help='YYYY-MM-DD format'
+    )
+    args = parser.parse_args()
+    run_pipeline(args.run_date) #2025-02-03

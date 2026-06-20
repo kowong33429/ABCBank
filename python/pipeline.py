@@ -25,8 +25,8 @@ def run_pipeline(run_date):
         df_customers = pd.read_csv('../data/customers.csv')
         df_txn = pd.read_csv('../data/transactions.csv')
         # df_txn = pd.read_csv('../data/transactions_june_2026.csv')
-    except FileNotFoundError as e:
-        print(f'File not found: {e}')
+    except Exception as e:
+        print(f'Error reading files: {e}')
         return
 
     # get transaction only for run_date
@@ -42,11 +42,11 @@ def run_pipeline(run_date):
     #FK is not null
     df_txn_daily['reject_reason'] = ''
     txn_null_fk = df_txn_daily['account_id'].isna() | df_txn_daily['ref_branch'].isna()
-    df_txn_daily.loc[txn_null_fk, 'reject_reason'] = "Null FK"
+    df_txn_daily.loc[txn_null_fk, 'reject_reason'] = 'Null FK'
 
     #wrong business values
     txn_bad_amount = df_txn_daily['amount'].isna() | (df_txn_daily['amount'] < 0)
-    df_txn_daily.loc[txn_bad_amount, 'reject_reason'] = "Amount < 0 or null"
+    df_txn_daily.loc[txn_bad_amount, 'reject_reason'] = 'Amount < 0 or null'
 
     txn_rejected = df_txn_daily['reject_reason'] != ''
     df_rejected = df_txn_daily[txn_rejected].copy()
@@ -58,7 +58,7 @@ def run_pipeline(run_date):
         os.makedirs('../output')
         
     if not df_rejected.empty:
-        df_rejected.to_csv(f"../output/rejected_{run_date}.csv",index=False)
+        df_rejected.to_csv(f'../output/rejected_{run_date}.csv', index=False)
         print(f'Rejected transactions saved to ../output/rejected_{run_date}.csv')
 
     if df_clean_txn.empty:
