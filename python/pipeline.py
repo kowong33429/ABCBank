@@ -4,10 +4,8 @@ import os
 import numpy as np
 from sqlalchemy import create_engine, inspect, text
 import argparse
-
 import urllib
 
-from win32comext import internet
 
 def get_hour_bucket(hour):
     if 0 <= hour <= 5:
