@@ -23,10 +23,12 @@ services:
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
       - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
       - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+      - _PIP_ADDITIONAL_REQUIREMENTS=ibm-db ibm-db-sa
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./python:/opt/airflow/python
       - ./data:/opt/airflow/data
+      - ./output:/opt/airflow/output
     ports:
       - "8080:8080"
     command: >

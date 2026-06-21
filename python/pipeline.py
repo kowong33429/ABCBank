@@ -6,6 +6,13 @@ from sqlalchemy import create_engine, inspect, text
 import argparse
 import urllib
 
+#Docker volume mapping
+#   - ./airflow/dags:/opt/airflow/dags
+#   - ./python:/opt/airflow/python
+#   - ./data:/opt/airflow/data
+
+source_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data')) #'../data/'
+output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'output')) #'../output/'
 
 def get_hour_bucket(hour):
     if 0 <= hour <= 5:
@@ -20,22 +27,22 @@ def get_hour_bucket(hour):
 def run_pipeline(run_date):
 
     try:
-        df_accounts = pd.read_csv('../data/accounts.csv')
-        df_branches = pd.read_csv('../data/branches.csv')
-        df_customers = pd.read_csv('../data/customers.csv')
-        df_txn = pd.read_csv('../data/transactions.csv')
-        # df_txn = pd.read_csv('../data/transactions_june_2026.csv')
+        df_accounts = pd.read_csv(source_dir + '/accounts.csv')
+        df_branches = pd.read_csv(source_dir + '/branches.csv')
+        df_customers = pd.read_csv(source_dir + '/customers.csv')
+        df_txn = pd.read_csv(source_dir + '/transactions.csv')
+        # df_txn = pd.read_csv(source_dir + '/transactions_june_2026.csv')
     except Exception as e:
         print(f'Error reading files: {e}')
-        return
+        raise
 
     # get transaction only for run_date
     df_txn_daily = df_txn[df_txn['txn_date'] == run_date].copy()
     
     if df_txn_daily.empty:
         print(f'No transactions found for date: {run_date}')
-        return
-        
+        raise ValueError(f'No transactions found for date: {run_date}')
+
     print(f'Found {len(df_txn_daily)} transactions for {run_date}')
     
     ####reject transactions
@@ -61,16 +68,16 @@ def run_pipeline(run_date):
 
     df_clean_txn = df_clean_txn.drop(columns=['reject_reason'])
 
-    if not os.path.exists('../output'):
-        os.makedirs('../output')
-        
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir)
+
     if not df_rejected.empty:
-        df_rejected.to_csv(f'../output/rejected_{run_date}.csv', index=False)
-        print(f'Rejected transactions saved to ../output/rejected_{run_date}.csv')
+        df_rejected.to_csv(f'{output_dir}/rejected_{run_date}.csv', index=False)
+        print(f'Rejected transactions saved to {output_dir}/rejected_{run_date}.csv')
 
     if df_clean_txn.empty:
         print('No valid transactions to process.')
-        return
+        raise ValueError(f'No valid transactions found for date: {run_date}')
 
     ### Clean data
     #FK is not null
@@ -130,11 +137,11 @@ def run_pipeline(run_date):
     print(df_mart.head())
 
     #save to parquet
-    if not os.path.exists('../output'):
-        os.makedirs('../output')
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir)
     try:
-        df_mart.to_parquet(f'../output/clean_{run_date}.parquet', index=False)
-        print(f'Data saved to ../output/clean_{run_date}.parquet')
+        df_mart.to_parquet(f'{output_dir}/clean_{run_date}.parquet', index=False)
+        print(f'Data saved to {output_dir}/clean_{run_date}.parquet')
     except Exception as e:
         print(f'Error saving data to parquet: {e}')
 
@@ -162,6 +169,7 @@ def run_pipeline(run_date):
 
     except Exception as e:
         print(f'Error upserting data to DB2: {e}')
+        raise
 
 if __name__ == '__main__':
 
