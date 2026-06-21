@@ -45,7 +45,7 @@ default_args = {
 }
 with DAG(
     dag_id='abc_bank_pipeline',
-    schedule='16 23 * * *', #'45 19 * * *'
+    schedule='0 6 * * *', #'45 19 * * *'
     start_date=pendulum.datetime(2026,1,1,tz=local_tz),
     catchup=False,
     tags=['daily_report'],
@@ -56,5 +56,6 @@ with DAG(
     run_pipeline = BashOperator(
         task_id='run_mart_pipeline',
         # bash_command='python /opt/airflow/python/pipeline.py --run_date {{ ds }}',
-        bash_command='python /opt/airflow/python/pipeline.py --run_date 2025-02-03',
+        bash_command='python /opt/airflow/python/pipeline.py --run_date 2025-02-04',
+        # bash_command='python /opt/airflow/spark/spark_pipeline.py --run_date 2025-02-04',
     )

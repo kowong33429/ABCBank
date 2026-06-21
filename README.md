@@ -1,3 +1,4 @@
+docker-compose down -v
 docker-compose up -d
 docker logs -f abc_bank_db2
 docker exec -it abc_bank_db2  ls -l /tmp 

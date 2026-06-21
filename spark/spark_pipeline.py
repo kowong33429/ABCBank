@@ -10,6 +10,9 @@ os.environ['HADOOP_HOME'] = 'C:\\hadoop'
 os.environ['PATH'] += os.pathsep + 'C:\\hadoop\\bin'
 current_dir = os.path.dirname(os.path.abspath(__file__))
 
+source_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data')) #'../data/'
+db2_table_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'db2')) #'../db2/'
+
 def run_pipeline(run_date):
     jar_path = os.path.join(current_dir, 'db2jcc4.jar')
     spark = SparkSession.builder \
@@ -20,21 +23,21 @@ def run_pipeline(run_date):
         .getOrCreate()
 
     try:
-        df_accounts = spark.read.csv('../data/accounts.csv', header=True, inferSchema=True)
-        df_branches = spark.read.csv('../data/branches.csv', header=True, inferSchema=True)
-        df_customers = spark.read.csv('../data/customers.csv', header=True, inferSchema=True)
-        df_txn = spark.read.csv('../data/transactions.csv', header=True, inferSchema=True)
+        df_accounts = spark.read.csv(f'{source_dir}/accounts.csv', header=True, inferSchema=True)
+        df_branches = spark.read.csv(f'{source_dir}/branches.csv', header=True, inferSchema=True)
+        df_customers = spark.read.csv(f'{source_dir}/customers.csv', header=True, inferSchema=True)
+        df_txn = spark.read.csv(f'{source_dir}/transactions.csv', header=True, inferSchema=True)
     except Exception as e:
         print(f'Error reading files: {e}')
-        return
+        raise
 
     # get transaction only for run_date
     df_txn_daily = df_txn.filter(F.to_date(F.col('txn_date')) == F.to_date(F.lit(run_date)))
     
     if df_txn_daily.isEmpty():
         print(f'No transactions found for date: {run_date}')
-        return
-        
+        raise ValueError(f'No transactions found for date: {run_date}')
+
     print(f'Found {df_txn_daily.count()} transactions for {run_date}')
     
     ####reject transactions
@@ -53,7 +56,7 @@ def run_pipeline(run_date):
     df_clean_txn = df_txn_daily.filter(F.col('reject_reason') == '').drop('reject_reason')
 
     #save to parquet
-    output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'spark', 'output')) #'../saprk/output'
+    output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'spark', 'output')) #'../spark/output'
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
         
@@ -63,7 +66,7 @@ def run_pipeline(run_date):
 
     if df_clean_txn.isEmpty():
         print('No valid transactions to process.')
-        return
+        raise ValueError(f'No valid transactions found for date: {run_date}')
 
     ### Clean data
     #FK is not null
@@ -150,6 +153,7 @@ def run_pipeline(run_date):
         print(f'Output directory: {output_dir}')
     except Exception as e:
         print(f'Error saving data to parquet: {e}')
+        raise
 
     #Upsert
     db2_password_escaped = urllib.parse.quote('P@ssw0rd123', safe='')
@@ -167,7 +171,7 @@ def run_pipeline(run_date):
         with engine.begin() as conn:
             if not inspect(engine).has_table('channel_segment_mart'):
                 print('Table channel_segment_mart does not exist. Creating table')
-                with open('../db2/schema.sql', 'r') as f:
+                with open(db2_table_dir + '/schema.sql', 'r') as f:
                     schema_sql = f.read()
                 conn.execute(text(schema_sql))
                 print('Table channel_segment_mart created successfully')

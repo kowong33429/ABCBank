@@ -13,6 +13,7 @@ import urllib
 
 source_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data')) #'../data/'
 output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'output')) #'../output/'
+db2_table_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'db2')) #'../db2/'
 
 def get_hour_bucket(hour):
     if 0 <= hour <= 5:
@@ -146,11 +147,12 @@ def run_pipeline(run_date):
         print(f'Error saving data to parquet: {e}')
 
     #Upsert DB2
-    #ibm_db_sa://user:password@host:port/database
-    # con_db2='ibm_db_sa://db2inst1:P@ssw0rd123@localhost:50000/abc_db'
     db2_password_escaped = urllib.parse.quote('P@ssw0rd123', safe='')
-    con_db2 = f'ibm_db_sa://db2inst1:{db2_password_escaped}@localhost:50000/abc_db'
-    # con_db2='ibm_db_sa://db2inst1:password@localhost:50000/abc_db'
+    
+    # Use 'abc_bank_db2' instead of 'localhost' when running inside Docker (Airflow)
+    # If running locally on Windows, change this back to 'localhost'
+    db2_host = os.environ.get('DB2_HOST', 'abc_bank_db2')
+    con_db2 = f'ibm_db_sa://db2inst1:{db2_password_escaped}@{db2_host}:50000/abc_db'
     try:
         engine = create_engine(con_db2)
         with engine.begin() as conn:

@@ -29,6 +29,7 @@ services:
       - ./python:/opt/airflow/python
       - ./data:/opt/airflow/data
       - ./output:/opt/airflow/output
+      - ./db2:/opt/airflow/db2
     ports:
       - "8080:8080"
     command: >
