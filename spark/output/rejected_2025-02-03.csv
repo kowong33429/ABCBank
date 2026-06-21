@@ -1,0 +1,4 @@
+txn_id,account_id,txn_datetime,txn_date,txn_type,amount,channel,status,ref_branch,reject_reason
+T0093190,ACC00260,2025-02-03 04:41:00,2025-02-03,deposit,,mobile,success,B009,Amount < 0 or null
+T0034577,ACC00498,2025-02-03 07:36:00,2025-02-03,deposit,-33400.0,internet,success,B008,Amount < 0 or null
+T0022606,ACC00926,2025-02-03 22:14:00,2025-02-03,deposit,-49300.0,internet,success,B005,Amount < 0 or null

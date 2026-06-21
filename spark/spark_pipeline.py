@@ -6,9 +6,17 @@ from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
+os.environ['HADOOP_HOME'] = 'C:\\hadoop'
+os.environ['PATH'] += os.pathsep + 'C:\\hadoop\\bin'
+current_dir = os.path.dirname(os.path.abspath(__file__))
+
 def run_pipeline(run_date):
+    jar_path = os.path.join(current_dir, 'db2jcc4.jar')
     spark = SparkSession.builder \
         .appName('ABC_bank_pipeline') \
+        .config('spark.jars', jar_path) \
+        .config('spark.driver.extraClassPath', jar_path) \
+        .config('spark.executor.extraClassPath', jar_path) \
         .getOrCreate()
 
     try:
@@ -41,12 +49,14 @@ def run_pipeline(run_date):
     df_rejected = df_txn_daily.filter(F.col('reject_reason') != '')
     df_clean_txn = df_txn_daily.filter(F.col('reject_reason') == '').drop('reject_reason')
 
-    if not os.path.exists('../output'):
-        os.makedirs('../output')
+    #save to parquet
+    output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'spark', 'output')) #'../saprk/output'
+    if not os.path.exists(output_dir):
+        os.makedirs(output_dir)
         
     if not df_rejected.isEmpty():
-        df_rejected.toPandas().to_csv(f'../output/rejected_{run_date}.csv', index=False)
-        print(f'Rejected transactions saved to ../output/rejected_{run_date}.csv')
+        df_rejected.toPandas().to_csv(f'{output_dir}/rejected_{run_date}.csv', index=False)
+        print(f'Rejected transactions saved to {output_dir}/rejected_{run_date}.csv')
 
     if df_clean_txn.isEmpty():
         print('No valid transactions to process.')
@@ -116,16 +126,29 @@ def run_pipeline(run_date):
         F.min(F.when(F.col('txn_type') == 'withdrawal', F.col('amount'))).alias('min_withdraw')
     ).withColumn('run_date', F.lit(run_date))
 
+    df_mart = df_mart \
+        .withColumn('avg_amount', F.col('avg_amount').cast('decimal(20, 2)')) \
+        .withColumn('total_amount', F.col('total_amount').cast('decimal(20, 2)')) \
+        .withColumn('total_transactions', F.col('total_transactions').cast('integer')) \
+        .withColumn('total_customers', F.col('total_customers').cast('integer')) \
+        .withColumn('max_deposit', F.col('max_deposit').cast('decimal(20, 2)')) \
+        .withColumn('max_withdraw', F.col('max_withdraw').cast('decimal(20, 2)')) \
+        .withColumn('min_deposit', F.col('min_deposit').cast('decimal(20, 2)')) \
+        .withColumn('min_withdraw', F.col('min_withdraw').cast('decimal(20, 2)')) \
+        .withColumn('run_date', F.to_date(F.col('run_date')))
+    
+    df_mart = df_mart.fillna({'channel': 'Unknown', 'segment': 'Unknown','run_date': 'Unknown'})
+    df_mart.show(5)
+
     #save to parquet
-    if not os.path.exists('spark/output'):
-        os.makedirs('spark/output')
     try:
-        df_mart.coalesce(1).write.mode('append').partitionBy('run_date').parquet('spark/output')
+        df_mart.coalesce(1).write.mode('append').partitionBy('run_date').parquet(output_dir)
         print(f'Data successfully saved with partition run_date={run_date}')
+        print(f'Output directory: {output_dir}')
     except Exception as e:
         print(f'Error saving data to parquet: {e}')
 
-    #Upsert DB2
+    #Upsert
     db2_password_escaped = urllib.parse.quote('P@ssw0rd123', safe='')
     con_db2 = f'ibm_db_sa://db2inst1:{db2_password_escaped}@localhost:50000/abc_db'
     
