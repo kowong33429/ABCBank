@@ -43,6 +43,9 @@ def run_pipeline(run_date):
         'reject_reason',
         F.when(F.col('account_id').isNull() | F.col('ref_branch').isNull(), 'Null FK')
          .when(F.col('amount').isNull() | (F.col('amount') < 0), 'Amount < 0 or null')
+         .when(~F.col('txn_type').isin(['transfer', 'deposit', 'withdrawal']), 'Invalid txn_type')
+         .when(~F.col('channel').isin(['mobile','atm', 'branch', 'internet']), 'Invalid channel')
+         .when(~F.col('status').isin(['success', 'failed', 'pending']), 'Invalid status')
          .otherwise('')
     )
 

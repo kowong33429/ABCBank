@@ -7,6 +7,8 @@ import argparse
 
 import urllib
 
+from win32comext import internet
+
 def get_hour_bucket(hour):
     if 0 <= hour <= 5:
         return 'night'
@@ -45,6 +47,13 @@ def run_pipeline(run_date):
     df_txn_daily.loc[txn_null_fk, 'reject_reason'] = 'Null FK'
 
     #wrong business values
+    txn_valid_type = df_txn_daily['txn_type'].isin(['transfer', 'deposit', 'withdrawal'])
+    txn_valid_channel = df_txn_daily['channel'].isin(['mobile','atm', 'branch', 'internet'])
+    txn_valid_status = df_txn_daily['status'].isin(['success', 'failed', 'pending'])
+    df_txn_daily.loc[~txn_valid_type, 'reject_reason'] = 'Invalid txn_type'
+    df_txn_daily.loc[~txn_valid_channel, 'reject_reason'] = 'Invalid channel'
+    df_txn_daily.loc[~txn_valid_status, 'reject_reason'] = 'Invalid status'
+
     txn_bad_amount = df_txn_daily['amount'].isna() | (df_txn_daily['amount'] < 0)
     df_txn_daily.loc[txn_bad_amount, 'reject_reason'] = 'Amount < 0 or null'
 
@@ -81,7 +90,7 @@ def run_pipeline(run_date):
     df_clean_acc = df_clean_acc[(df_clean_acc['current_balance'] > 0) & (df_clean_acc['credit_limit'] > 0)].copy()
 
     df_clean_txn['txn_id'] = df_clean_txn['txn_id'].str.split('_').str[0] #T0009252_DUP
-    df_clean_txn['status'] = df_clean_txn['status'].replace({'SUCC': 'success'}) #SUCC -> success
+    # df_clean_txn['status'] = df_clean_txn['status'].replace({'SUCC': 'success'}) #SUCC -> success
 
     #drop duplicates 
     df_clean_txn = df_clean_txn.drop_duplicates()
