@@ -158,7 +158,7 @@ def run_pipeline(run_date):
         with engine.begin() as conn:
             if not inspect(engine).has_table('channel_segment_mart'):
                 print('Table channel_segment_mart does not exist. Creating table')
-                with open('../db2/schema.sql', 'r') as f:
+                with open(db2_table_dir + '/schema.sql', 'r') as f:
                     schema_sql = f.read()
                 conn.execute(text(schema_sql))
                 print('Table channel_segment_mart created successfully')

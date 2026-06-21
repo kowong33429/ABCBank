@@ -1,104 +1,104 @@
--- Customers
-CREATE TABLE customers (
-    customer_id     VARCHAR(50) NOT NULL PRIMARY KEY,
-    segment         VARCHAR(50),
-    kyc_status      VARCHAR(50),
-    rm_id           VARCHAR(50),
-    join_date       DATE,
-    province        VARCHAR(50),
-    age_group       VARCHAR(50)  
-);
+-- -- CUSTOMERS
+-- CREATE TABLE CUSTOMERS (
+--     CUSTOMER_ID     VARCHAR(50) NOT NULL PRIMARY KEY,
+--     SEGMENT         VARCHAR(50),
+--     KYC_STATUS      VARCHAR(50),
+--     RM_ID           VARCHAR(50),
+--     JOIN_DATE       DATE,
+--     PROVINCE        VARCHAR(50),
+--     AGE_GROUP       VARCHAR(50)  
+-- );
 
--- Branches
-CREATE TABLE branches (
-    branch_id       VARCHAR(50) NOT NULL PRIMARY KEY,
-    branch_name     VARCHAR(50),
-    region          VARCHAR(50)
-);
+-- -- BRANCHES
+-- CREATE TABLE BRANCHES (
+--     BRANCH_ID       VARCHAR(50) NOT NULL PRIMARY KEY,
+--     BRANCH_NAME     VARCHAR(50),
+--     REGION          VARCHAR(50)
+-- );
 
--- Accounts
-CREATE TABLE accounts (
-    account_id      VARCHAR(50) NOT NULL PRIMARY KEY,
-    customer_id     VARCHAR(50) NOT NULL,
-    account_type    VARCHAR(50),
-    open_date       DATE,
-    current_balance DECIMAL(20, 2),
-    credit_limit    DECIMAL(20, 2),
+-- -- ACCOUNTS
+-- CREATE TABLE ACCOUNTS (
+--     ACCOUNT_ID      VARCHAR(50) NOT NULL PRIMARY KEY,
+--     CUSTOMER_ID     VARCHAR(50) NOT NULL,
+--     ACCOUNT_TYPE    VARCHAR(50),
+--     OPEN_DATE       DATE,
+--     CURRENT_BALANCE DECIMAL(20, 2),
+--     CREDIT_LIMIT    DECIMAL(20, 2),
 
-    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
-);
+--     FOREIGN KEY (CUSTOMER_ID) REFERENCES CUSTOMERS(CUSTOMER_ID)
+-- );
 
--- Transactions
-CREATE TABLE transactions (
-    txn_id          VARCHAR(50) NOT NULL PRIMARY KEY,
-    account_id      VARCHAR(50) NOT NULL,
-    txn_datetime    TIMESTAMP,   
-    txn_date        DATE NOT NULL,
-    txn_type        VARCHAR(50),
-    amount          DECIMAL(20, 2),
-    channel         VARCHAR(50),
-    status          VARCHAR(50),
-    ref_branch     VARCHAR(50),
+-- -- TRANSACTIONS
+-- CREATE TABLE TRANSACTIONS (
+--     TXN_ID          VARCHAR(50) NOT NULL PRIMARY KEY,
+--     ACCOUNT_ID      VARCHAR(50) NOT NULL,
+--     TXN_DATETIME    TIMESTAMP,   
+--     TXN_DATE        DATE NOT NULL,
+--     TXN_TYPE        VARCHAR(50),
+--     AMOUNT          DECIMAL(20, 2),
+--     CHANNEL         VARCHAR(50),
+--     STATUS          VARCHAR(50),
+--     REF_BRANCH      VARCHAR(50),
     
-    FOREIGN KEY (account_id) REFERENCES accounts(account_id),
-    FOREIGN KEY (ref_branch) REFERENCES branches(branch_id)
+--     FOREIGN KEY (ACCOUNT_ID) REFERENCES ACCOUNTS(ACCOUNT_ID),
+--     FOREIGN KEY (REF_BRANCH) REFERENCES BRANCHES(BRANCH_ID)
+-- );
+
+-- -- MERGED TRANSACTIONS
+-- CREATE TABLE MERGED_TRANSACTIONS (
+--     TXN_ID          VARCHAR(50) NOT NULL PRIMARY KEY,
+--     TXN_DATETIME    TIMESTAMP,   
+--     TXN_DATE        DATE NOT NULL,
+--     TXN_TYPE        VARCHAR(50),
+--     AMOUNT          DECIMAL(20, 2),
+--     CHANNEL         VARCHAR(50),
+--     STATUS          VARCHAR(50),
+--     REF_BRANCH      VARCHAR(50),
+--     IS_HIGH_VALUE   BOOLEAN,
+--     YEAR_MONTH      VARCHAR(7),
+--     IS_WEEKEND      BOOLEAN,
+--     HOUR_BUCKET     VARCHAR(20),
+--     SIGNED_AMOUNT   DECIMAL(20, 2),
+--     RUNNING_BALANCE DECIMAL(20, 2),
+    
+--     -- ACCOUNT INFO
+--     ACCOUNT_ID      VARCHAR(50) NOT NULL,
+--     ACCOUNT_TYPE    VARCHAR(50),
+--     OPEN_DATE       DATE,
+--     CURRENT_BALANCE DECIMAL(20, 2),
+--     CREDIT_LIMIT    DECIMAL(20, 2),
+    
+--     -- CUSTOMER INFO
+--     CUSTOMER_ID     VARCHAR(50) NOT NULL,
+--     SEGMENT         VARCHAR(50),
+--     KYC_STATUS      VARCHAR(50),
+--     RM_ID           VARCHAR(50),
+--     JOIN_DATE       DATE,
+--     PROVINCE        VARCHAR(50),
+--     AGE_GROUP       VARCHAR(50),
+    
+--     -- BRANCH INFO
+--     BRANCH_NAME     VARCHAR(50),
+--     REGION          VARCHAR(50)
+-- );
+
+-- DATA MART
+CREATE TABLE CHANNEL_SEGMENT_MART (
+    CHANNEL             VARCHAR(50) NOT NULL,      
+    SEGMENT             VARCHAR(50) NOT NULL,     
+    RUN_DATE            DATE NOT NULL,          
+    AVG_AMOUNT          DECIMAL(20, 2),  
+    TOTAL_AMOUNT        DECIMAL(20, 2), 
+    TOTAL_TRANSACTIONS  INTEGER, 
+    TOTAL_CUSTOMERS     INTEGER,       
+    MAX_DEPOSIT         DECIMAL(20, 2),  
+    MAX_WITHDRAW        DECIMAL(20, 2),  
+    MIN_DEPOSIT         DECIMAL(20, 2),
+    MIN_WITHDRAW        DECIMAL(20, 2), 
+    
+    PRIMARY KEY (CHANNEL, SEGMENT, RUN_DATE)
 );
 
--- Merged Transactions
-CREATE TABLE merged_transactions (
-    txn_id          VARCHAR(50) NOT NULL PRIMARY KEY,
-    txn_datetime    TIMESTAMP,   
-    txn_date        DATE NOT NULL,
-    txn_type        VARCHAR(50),
-    amount          DECIMAL(20, 2),
-    channel         VARCHAR(50),
-    status          VARCHAR(50),
-    ref_branch      VARCHAR(50),
-    is_high_value   BOOLEAN,
-    year_month      VARCHAR(7),
-    is_weekend      BOOLEAN,
-    hour_bucket     VARCHAR(20),
-    signed_amount   DECIMAL(20, 2),
-    running_balance DECIMAL(20, 2),
-    
-    -- Account Info
-    account_id      VARCHAR(50) NOT NULL,
-    account_type    VARCHAR(50),
-    open_date       DATE,
-    current_balance DECIMAL(20, 2),
-    credit_limit    DECIMAL(20, 2),
-    
-    -- Customer Info
-    customer_id     VARCHAR(50) NOT NULL,
-    segment         VARCHAR(50),
-    kyc_status      VARCHAR(50),
-    rm_id           VARCHAR(50),
-    join_date       DATE,
-    province        VARCHAR(50),
-    age_group       VARCHAR(50),
-    
-    -- Branch Info
-    branch_name     VARCHAR(50),
-    region          VARCHAR(50)
-);
-
--- Data Mart
-CREATE TABLE channel_segment_mart (
-    channel             VARCHAR(50) NOT NULL,      
-    segment             VARCHAR(50) NOT NULL,     
-    run_date            DATE NOT NULL,          
-    avg_amount          DECIMAL(20, 2),  
-    total_amount        DECIMAL(20, 2), 
-    total_transactions  INTEGER, 
-    total_customers     INTEGER,       
-    max_deposit         DECIMAL(20, 2),  
-    max_withdraw        DECIMAL(20, 2),  
-    min_deposit         DECIMAL(20, 2),
-    min_withdraw        DECIMAL(20, 2), 
-    
-    PRIMARY KEY (channel, segment, run_date)
-);
-
--- BI View
-CREATE VIEW bi AS
-SELECT * FROM channel_segment_mart;
+-- -- BI VIEW
+-- CREATE VIEW BI AS
+-- SELECT * FROM CHANNEL_SEGMENT_MART;

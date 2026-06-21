@@ -56,6 +56,6 @@ with DAG(
     run_pipeline = BashOperator(
         task_id='run_mart_pipeline',
         # bash_command='python /opt/airflow/python/pipeline.py --run_date {{ ds }}',
-        bash_command='python /opt/airflow/python/pipeline.py --run_date 2025-02-04',
+        bash_command='python /opt/airflow/python/pipeline.py --run_date 2025-02-05',
         # bash_command='python /opt/airflow/spark/spark_pipeline.py --run_date 2025-02-04',
     )
