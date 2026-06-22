@@ -1,0 +1,5 @@
+txn_id,account_id,txn_datetime,txn_date,txn_type,amount,channel,status,ref_branch,reject_reason
+T0002377,ACC00509,2025-02-08 00:08:00,2025-02-08,withdrawal,,mobile,success,B008,Amount < 0 or null
+T0021147,ACC00790,2025-02-08 10:58:00,2025-02-08,withdrawal,-15800.0,internet,success,B013,Amount < 0 or null
+T0071594,ACC00322,2025-02-08 14:50:00,2025-02-08,refund,2012500.0,internet,success,B014,Invalid txn_type
+T0076647,ACC00084,2025-02-08 14:34:00,2025-02-08,withdrawal,-2161200.0,branch,success,B015,Amount < 0 or null

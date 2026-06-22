@@ -1,32 +1,29 @@
-docker-compose down -v
-docker-compose up -d
-docker logs -f abc_bank_db2
-docker exec -it abc_bank_db2  ls -l /tmp 
-
-py pipeline.py --run_date 2025-02-03
-py spark_pipeline.py --run_date 2025-02-03
-spark-submit spark_pipeline.py --run_date 2025-02-03
-
-install 
-pip install ibm_db_sa #DB2
-
-
 # ABC Bank Data Engineering Pipeline
 
-This repository contains an end-to-end data engineering pipeline for ABC Bank, designed to ingest, validate, enrich, and aggregate daily transaction data into a Business Intelligence Data Mart.
+A complete data pipeline for ABC Bank. This project collects daily transaction data, cleans it up, and summarizes the results into a Data Mart. The goal is to provide high-quality, reliable data that is instantly ready for BI dashboards and analytics.
 
-## 🚀 Quick Start (Local Environment)
+## Docker Environment Setup
 
-### Prerequisites
-- Docker & Docker Compose
-- Python 3.9+
-- Apache Spark
+This project uses `docker-compose` to spin up the required local infrastructure. 
+```bash
+Running `docker-compose up -d` 
+```
+will start two main containers:
+- **`abc_bank_db2`**: An IBM DB2 database instance serving as the local Data Warehouse. Port `50000` is exposed to allow external connections (e.g., from local PySpark or BI tools).
+- **`abc_bank_airflow`**: An Apache Airflow container used for orchestrating the daily data pipelines. Local directories (`./python`, `./data`, `./output`, `./db2`, `./airflow/dags`) are mounted as volumes so that code modifications on your host machine are instantly reflected inside the container.
 
-### 1. Start IBM DB2 Database
+To shut down the environment and clear the database storage completely:
+```bash
+docker-compose down -v
+```
+
+## Quick Start (Local Environment)
+
+### 1. Start IBM DB2 Database & Apache Airflow
+Ensure Docker and Docker Compose are installed.
 ```bash
 docker-compose up -d
-# Check logs until setup is complete
-docker logs -f abc_bank_db2
+docker logs -f abc_bank_db2 # Follow DB2 logs to verify if the container is ready
 ```
 
 ### 2. Install Dependencies
@@ -35,83 +32,59 @@ pip install pandas numpy sqlalchemy ibm_db_sa ibm_db pyspark
 ```
 
 ### 3. Run Pipeline
-You can run either the Pandas-based or PySpark-based pipeline for a specific date:
+You can execute either the Pandas or PySpark pipeline locally for a specific date:
 ```bash
 # Run Pandas Pipeline
-python python/pipeline.py --run_date 2025-02-03
+py python/pipeline.py --run_date 2025-02-03
 
 # Run PySpark Pipeline
-spark-submit spark/spark_pipeline.py --run_date 2025-02-03
+py spark_pipeline.py --run_date 2025-02-03
 ```
 
----
+## Pipeline & Design Decisions
 
-## ☁️ Cloud Solution Design (Microsoft Azure)
+The pipeline serves as a lightweight alternative for local development and processing smaller datasets. It leverages standard Python libraries (Pandas) without requiring a Java/Hadoop ecosystem setup.
 
-To scale this pipeline for enterprise production, **Microsoft Azure** is highly recommended. It is extremely beginner-friendly (thanks to visual low-code tools) and is a gold standard for banking and financial institutions regarding security and compliance.
+### Pipeline Processing Steps
+Both the Pandas and PySpark pipelines share the exact same step-by-step logic. Here is a high-level summary of the data flow:
 
-### Component Mapping (Local ➡️ Azure)
+- **1. Extract**: Reads raw transaction data from CSV files and filters it by the provided `--run_date`.
+- **2. Data Quality & Rejection**: Applies business rules to drop invalid records (e.g., negative amounts, missing IDs, invalid transaction types/statuses). Rejected records are saved separately to a `rejected_YYYY-MM-DD.csv` file for auditing.
+- **3. Transform & Merge**: Cleans up string formats, removes exact duplicate records, and enriches the transactions by joining them with Account, Customer, and Branch dimensions.
+- **4. Feature Engineering**: Derives new columns required for reporting, such as `is_high_value`, `is_weekend`, `hour_bucket`, and calculates an accurate, chronological `running_balance` for each account.
+- **5. Data Mart Aggregation**: Groups the enriched data by `channel` and `segment` to aggregate daily metrics (total amount, averages, transaction counts, max/min values).
+- **6. Load (Idempotent Upsert)**: Saves the aggregated Data Mart into a highly-compressed `.parquet` file. Finally, it connects to the DB2 database, deletes any existing records for that `run_date` to prevent duplication, and inserts the new data.
 
-| Component | Local On-Premise | Azure Managed Service | Why this service? |
-| :--- | :--- | :--- | :--- |
-| **Data Lake / Storage** | Local File System (CSV/Parquet) | **Azure Data Lake Storage Gen2 (ADLS Gen2)** | Highly scalable, hierarchical cloud storage perfect for Big Data and Parquet files. |
-| **Orchestration** | Apache Airflow | **Azure Data Factory (ADF)** | Low-code/drag-and-drop orchestrator. Perfect for beginners and natively integrates with all Azure services without managing servers. |
-| **Data Processing (ETL)** | Local PySpark / Pandas | **Azure Databricks** | Managed Apache Spark environment. Extremely powerful for transforming large-scale bank transactions. The existing PySpark code can be migrated here with minimal changes. |
-| **Data Warehouse** | IBM DB2 | **Azure SQL Database** | Fully managed relational database. Easy to migrate DB2 schemas over, uses standard SQL, and requires zero server maintenance. |
-| **Business Intelligence**| BI Dashboard | **Power BI** | Industry-leading BI tool that integrates seamlessly with Azure SQL Database. |
+### Design Decisions
+- **In-Memory Processing**: Uses Pandas DataFrames for quick, in-memory data manipulations such as filtering, merges, and grouped aggregations.
+- **Running Balance Calculation**: Computes the running balance efficiently for single-node execution using Pandas `groupby` and `cumsum()`, which is straightforward and effective for datasets that fit within the machine's memory.
+- **SQLAlchemy DB Upsert**: Connects to the DB2 database using `sqlalchemy` and `ibm_db_sa`. Similar to the PySpark pipeline, it performs an idempotent upsert by executing a `DELETE` query for the `run_date` before calling Pandas' `to_sql()` to append the new records.
 
-### Azure Architecture Diagram
+## PySpark Pipeline & Design Decisions
 
-Below is the proposed Cloud Architecture for the ABC Bank pipeline. You can view this diagram using any Markdown viewer or Draw.io.
+### Partition Strategy
+The PySpark pipeline saves the cleansed and aggregated Data Mart into Parquet format, partitioned by `run_date` (e.g., `/output/run_date=2025-02-03/`).
+- **Why Partition by `run_date`?**: Daily batch processing naturally aligns with date-based partitioning. It optimizes query performance for downstream analytics (BI tools can prune partitions to read only relevant dates without scanning the entire dataset) and simplifies operations like backfilling or deleting a specific day's data.
 
-```mermaid
-graph TD
-    classDef azure fill:#0078D4,color:white,stroke:#005BA1,stroke-width:2px;
-    classDef powerbi fill:#F2C811,color:black,stroke:#B38F00,stroke-width:2px;
-    classDef process fill:#dae8fc,stroke:#333,stroke-width:2px;
-    classDef orchestrator fill:#e1d5e7,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
+### Design Decisions
+- **Early Rejection**: Invalid transactions (e.g., negative amounts, missing foreign keys, invalid statuses) are filtered out immediately and saved to a separate `rejected_YYYY-MM-DD.csv` file. This ensures downstream calculations are accurate while preserving a complete audit trail of data quality issues.
+- **Idempotency**: The pipeline safely deletes existing records for the target `run_date` in the DB2 database before upserting the new data. This prevents duplicate data in the Data Mart if a pipeline is rerun for the same date.
+- **Window Functions for Running Balance**: To calculate the running balance efficiently and accurately across millions of rows, PySpark's `Window` functions are utilized, partitioning by `account_id` and ordering by transaction time.
 
-    %% Data Sources
-    subgraph OnPremise ["On-Premise / External Sources"]
-        S1[("Core Banking System<br/>CSV Exports")]
-    end
+### DB Upsert & Optimization
+- **Idempotent Upsert (Delete-then-Insert)**: Instead of using complex SQL `MERGE` statements, the pipeline achieves idempotency by executing a `DELETE FROM ... WHERE run_date = 'YYYY-MM-DD'` prior to data insertion. This ensures that rerunning a pipeline for a specific date will never result in duplicate records, while maintaining predictable database performance.
+- **JDBC Batch Insertion**: For PySpark, the database write operation is optimized by using the Spark JDBC writer (`df.write.jdbc(..., mode="append")`). Spark automatically handles batching the insert statements, which is significantly faster than inserting rows one by one.
+- **Connection Tuning (Future Proofing)**: When scaling to larger datasets, properties such as `batchsize` and `numPartitions` can be configured directly in the Spark JDBC writer to parallelize database writes across multiple Spark executors, preventing bottlenecks at the database layer.
 
-    %% Azure Cloud
-    subgraph AzureCloud ["Microsoft Azure Cloud"]
-        
-        %% Storage
-        subgraph StorageLayer ["Storage Layer"]
-            ADLS[("Azure Data Lake Storage Gen2<br/>(Raw / Cleansed / Merged)")]:::azure
-        end
-        
-        %% Compute
-        subgraph ComputeLayer ["Compute & Transformation Layer"]
-            ADB["Azure Databricks<br/>(PySpark ETL Scripts)"]:::azure
-        end
-        
-        %% Serving
-        subgraph ServingLayer ["Serving Layer (Data Warehouse)"]
-            ASQL[("Azure SQL Database<br/>(channel_segment_mart & bi_view)")]:::azure
-        end
+## Cloud Solution Design
 
-        %% Orchestration
-        ADF(("Azure Data Factory<br/>(Pipeline Orchestration)")):::orchestrator
-    end
+To scale this pipeline for enterprise production, **Microsoft Azure** is the chosen cloud provider due to its robust security, financial compliance standards, and seamless integration of data services.
 
-    %% BI
-    subgraph BI ["Business Intelligence"]
-        PBI["Power BI<br/>(Dashboards & Reports)"]:::powerbi
-    end
+### Component Mapping (Local -> Azure Managed Services)
 
-    %% Data Flow
-    S1 -- Upload Raw Data --> ADLS
-    ADLS -- Read Raw Data --> ADB
-    ADB -- Write Clean/Merged Parquet --> ADLS
-    ADB -- JDBC Upsert Data Mart --> ASQL
-    
-    %% Orchestration Flow
-    ADF -. Triggers & Monitors .-> ADB
-    
-    %% BI Flow
-    ASQL -- DirectQuery / Import --> PBI
-```
+| Local / On-Premise Component | Azure Managed Service | Justification |
+| :--- | :--- | :--- |
+| **Data Storage** (Local CSV/Parquet) | **Azure Data Lake Storage Gen2 (ADLS Gen2)** | Highly scalable, hierarchical cloud storage optimized for Big Data analytics and Parquet files. |
+| **Orchestration** (Apache Airflow) | **Azure Data Factory (ADF)** | Provides enterprise-grade orchestration with low-code visual tools and native integration with the Azure ecosystem without server maintenance. |
+| **Data Processing** (Pandas, PySpark) | **Azure Databricks** | Migrating to Azure Databricks provides a fully managed platform that eliminates local hardware constraints. The existing PySpark and Pandas code can be seamlessly migrated here to process banking transactions at scale using distributed cloud computing.  |
+| **Data Warehouse** (IBM DB2) | **Azure SQL Database** | Fully managed relational database. Offers high availability, automated backups, and seamless integration with downstream reporting tools. |

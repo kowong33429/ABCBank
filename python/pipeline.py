@@ -1,4 +1,5 @@
 import argparse
+from dotenv import load_dotenv
 import pandas as pd
 import os
 import numpy as np
@@ -10,7 +11,7 @@ import urllib
 #   - ./airflow/dags:/opt/airflow/dags
 #   - ./python:/opt/airflow/python
 #   - ./data:/opt/airflow/data
-
+load_dotenv()
 source_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data')) #'../data/'
 output_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'output')) #'../output/'
 db2_table_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'db2')) #'../db2/'
@@ -150,7 +151,6 @@ def run_pipeline(run_date):
     db2_password_escaped = urllib.parse.quote('P@ssw0rd123', safe='')
     
     # Use 'abc_bank_db2' instead of 'localhost' when running inside Docker (Airflow)
-    # If running locally on Windows, change this back to 'localhost'
     db2_host = os.environ.get('DB2_HOST', 'abc_bank_db2')
     con_db2 = f'ibm_db_sa://db2inst1:{db2_password_escaped}@{db2_host}:50000/abc_db'
     try:
