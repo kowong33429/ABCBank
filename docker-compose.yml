@@ -17,23 +17,26 @@ services:
       - db2_data:/database
 
   airflow_runner:
-    image: apache/airflow:2.7.1-python3.10
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
     container_name: abc_bank_airflow
     environment:
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
       - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
       - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
-      - _PIP_ADDITIONAL_REQUIREMENTS=ibm-db ibm-db-sa
+      - DB2_HOST=abc_bank_db2
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./python:/opt/airflow/python
       - ./data:/opt/airflow/data
       - ./output:/opt/airflow/output
       - ./db2:/opt/airflow/db2
+      - ./spark:/opt/airflow/spark
     ports:
       - "8080:8080"
     command: >
-      bash -c "airflow db init && 
+      bash -c "airflow db migrate && 
                airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com && 
                airflow webserver & airflow scheduler"
     depends_on:

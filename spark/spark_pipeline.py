@@ -157,9 +157,10 @@ def run_pipeline(run_date):
 
     #Upsert
     db2_password_escaped = urllib.parse.quote('P@ssw0rd123', safe='')
-    con_db2 = f'ibm_db_sa://db2inst1:{db2_password_escaped}@localhost:50000/abc_db'
+    db2_host = os.environ.get('DB2_HOST', 'localhost')
+    con_db2 = f'ibm_db_sa://db2inst1:{db2_password_escaped}@{db2_host}:50000/abc_db'
     
-    jdbc_url = 'jdbc:db2://localhost:50000/abc_db'
+    jdbc_url = f'jdbc:db2://{db2_host}:50000/abc_db'
     db2_properties = {
         'user': 'db2inst1',
         'password': 'P@ssw0rd123',
@@ -190,6 +191,7 @@ def run_pipeline(run_date):
 
     except Exception as e:
         print(f'Error upserting data to DB2: {e}')
+        raise
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

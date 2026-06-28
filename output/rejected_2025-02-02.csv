@@ -1,7 +1,0 @@
-txn_id,account_id,txn_datetime,txn_date,txn_type,amount,channel,status,ref_branch,reject_reason
-T0051174,ACC00478,2025-02-02 12:03:00,2025-02-02,deposit,,mobile,success,B001,Amount < 0 or null
-T0033490,ACC00081,2025-02-02 21:42:00,2025-02-02,refund,409300.0,mobile,success,B015,Invalid txn_type
-T0088104,ACC00644,2025-02-02 14:14:00,2025-02-02,transfer,,mobile,success,B004,Amount < 0 or null
-T0061595,ACC00773,2025-02-02 15:56:00,2025-02-02,transfer,-27500.0,mobile,success,B009,Amount < 0 or null
-T0070428,ACC00683,2025-02-02 16:50:00,2025-02-02,transfer,36100.0,atm,SUCC,B010,Invalid status
-T0071345,ACC00455,2025-02-02 15:57:00,2025-02-02,withdrawal,-30400.0,mobile,failed,B001,Amount < 0 or null
